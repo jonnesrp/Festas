@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>João Siqueira convida!</title>
+<meta name="description" content="Festas que valem sair de casa: agenda, descontos e listas VIP em São Paulo.">
+<meta name="theme-color" content="#0c0b0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="João Siqueira convida!">
+<meta property="og:description" content="As festas da semana, com Lista VIP e ingresso com desconto.">
+<meta property="og:image" content="https://jonnesrp.github.io/Festas/capa.jpg">
+<meta property="og:url" content="https://jonnesrp.github.io/Festas/">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap">
+<style>
+/* v4: estética "festival" (fundo preto, tipografia mono em caixa alta, uma cor de destaque, cantos retos).
+   A cor e o ritmo ficam no site; as cores de cada festa ficam só na arte 4:5. Assim festas de temas diferentes convivem. */
+:root{
+  --bg:#000; --surface:#0d0d0d; --surface-2:#1a1a1a; --line:#2b2b2b;
+  --fg:#fff; --muted:#9a9a9a;
+  --acc:#c8ff2e; --acc-ink:#000;              /* cor de destaque do Jonnes: trocar aqui muda o site inteiro */
+  --gold:var(--acc); --gold-ink:var(--acc-ink); /* nomes antigos usados no código */
+  --red:#ff5a4f; --green:#c8ff2e;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --head:60px;
+  --gx:max(16px,env(safe-area-inset-left,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 70px)}
+html,body{background:var(--bg)}
+body{color:var(--fg);font-family:var(--mono);font-size:14px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+img{max-width:100%}
+[hidden]{display:none!important}
+.pad{padding-left:var(--gx);padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.up{text-transform:uppercase}
+.eyebrow{font-size:11px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0}
+.tag{color:var(--acc);font-weight:500;text-transform:uppercase;font-size:12px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:0;font-weight:700;font-size:13px;padding:0 22px;text-align:center;text-transform:uppercase;letter-spacing:.01em}
+.btn .seta{font-weight:400;font-size:15px}
+.btn.gold{background:var(--acc);color:var(--acc-ink)}
+.btn.gold:hover{background:#fff}
+.btn.line{border:1px solid var(--fg);color:var(--fg)}
+.btn.line:hover{background:var(--fg);color:var(--bg)}
+.btn.ghost{border:1px solid var(--line);color:var(--fg)}
+.btn.ghost:hover{border-color:var(--fg)}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* cabeçalho: transparente sobre a capa, preto ao rolar */
+.head{position:fixed;top:0;left:0;right:0;z-index:30;height:calc(var(--head) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:transparent;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.head.scrolled{background:rgb(0 0 0 / .92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.head .wrap{height:var(--head);display:flex;align-items:center;gap:10px}
+.head .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.head .brand img{width:28px;height:auto}
+.head .brand b{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head nav{margin-left:auto;display:flex;align-items:center;gap:2px;flex:none}
+.head nav a.txt{font-size:12px;text-transform:uppercase;color:var(--fg);opacity:.75;padding:10px 12px;display:none}
+.head nav a.txt:hover{opacity:1;color:var(--acc)}
+.head .canal{min-height:38px;font-size:12px;padding:0 14px;white-space:nowrap;border:1px solid var(--fg);background:transparent;color:var(--fg)}
+.head .canal:hover{background:var(--fg);color:var(--bg)}
+.head .canal.logado{padding:0 12px 0 4px;gap:8px;border-color:var(--line)}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.tabs button{min-height:44px;font-weight:700;font-size:12px;text-transform:uppercase;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.sheet input[type=email],.sheet input[type=password]{background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:0;padding:12px;font:inherit;font-size:16px;width:100%}
+.perfil{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.perfil b{font-size:15px;text-transform:uppercase}
+.perfil span{color:var(--muted)}
+@media (min-width:700px){.head nav a.txt{display:inline-block}}
+
+/* capa: foto inteira, texto embaixo à esquerda */
+.hero{position:relative;min-height:min(74svh,640px);display:flex;align-items:flex-end;overflow:hidden;padding-top:calc(var(--head) + env(safe-area-inset-top,0px))}
+.hero .foto{position:absolute;inset:0;z-index:0}
+@media (min-width:760px){.hero{min-height:min(100svh,900px)}}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:62% 18%;filter:grayscale(1) contrast(1.1) brightness(.8);display:block}
+.hero .foto .vazio{position:absolute;inset:0;background:#111;display:grid;place-items:center}
+.hero .foto .vazio span{font-weight:800;font-size:38vw;color:#ffffff0d;line-height:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgb(0 0 0 / .35) 0%,rgb(0 0 0 / 0) 25%,rgb(0 0 0 / .25) 55%,rgb(0 0 0 / .9) 100%)}
+.hero .txt{position:relative;z-index:2;width:100%;padding-bottom:44px}
+.hero h1{font-weight:800;font-size:clamp(38px,11vw,104px);line-height:.92;letter-spacing:-.07em;margin:0;text-transform:uppercase;max-width:9ch}
+.hero .linha{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 6px;font-size:clamp(15px,3.8vw,22px);font-weight:700;text-transform:uppercase;letter-spacing:-.03em}
+.hero .linha .tag{font-size:clamp(12px,3vw,15px)}
+.hero .sub{font-size:12px;text-transform:uppercase;margin:0 0 26px;color:var(--acc)}
+.hero .assina{margin:12px 0 0;font-size:12px;letter-spacing:.04em;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+.hero .assina a{color:var(--fg);text-decoration:none;border-bottom:1px solid transparent}
+.hero .assina a:hover{border-bottom-color:var(--fg)}
+.hero .assina i{font-style:normal;opacity:.45}
+/* foto menor e à direita, com o rosto livre do texto */
+.hero .foto{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%),linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%),linear-gradient(90deg,transparent 0,#000 30%);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:759px){.hero{min-height:min(92svh,780px)}.hero .foto{left:22%;bottom:40%}.hero .foto img{object-position:58% 22%}}
+@media (min-width:760px){.hero .foto{left:46%;top:var(--head);right:4%}.hero .foto img{object-position:60% 25%}}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* botão flutuante (pílula de vidro) */
+.flutua{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;
+  background:rgb(0 0 0 / .45);border:1px solid rgb(255 255 255 / .35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:12px;font-weight:700;text-transform:uppercase;transition:opacity .25s,transform .25s}
+.flutua.fora{opacity:0;transform:translateY(12px);pointer-events:none}
+.flutua i{font-style:normal;color:var(--acc)}
+
+/* seções */
+section{padding-top:72px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+h2{font-weight:800;font-size:clamp(30px,7.5vw,48px);letter-spacing:-.07em;line-height:.95;margin:6px 0 0;text-transform:uppercase}
+.sec-dir{display:flex;align-items:center;gap:12px}
+.vistas{display:flex;border:1px solid var(--line)}
+.vista{width:40px;height:38px;display:grid;place-items:center;color:var(--muted)}
+.vista svg{fill:currentColor}
+.vista[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.vista:hover{color:var(--fg)}.vista[aria-pressed="true"]:hover{color:var(--bg)}
+/* modo grade: mais festas por tela */
+.grid.compacta{grid-template-columns:repeat(2,1fr);gap:26px 10px}
+@media (min-width:640px){.grid.compacta{grid-template-columns:repeat(3,1fr);gap:32px 16px}}
+@media (min-width:980px){.grid.compacta{grid-template-columns:repeat(4,1fr)}}
+.cg .faixa{font-size:9.5px;padding:4px 6px}.cg .faixa.data{right:6px;bottom:6px}.cg .faixa.alto{left:6px;top:6px}
+.cg .body{padding-top:10px;gap:6px}
+.cg .marca{font-size:10px;margin-bottom:-4px}
+.cg .name{font-size:15px;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cg .where{font-size:10px;margin-top:-2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg .selos{gap:2px 8px}.cg .selo{font-size:10px}
+.cg .btn{min-height:40px;font-size:11px;padding:0 8px;width:100%;gap:6px}
+.cg .pe{margin-top:auto}
+/* filtros por benefício: abas sublinhadas, para não confundir com as datas */
+.filtros{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:12px}
+.filtros::-webkit-scrollbar{display:none}
+.filtro{flex:none;min-height:40px;padding:0 1px;border-bottom:2px solid transparent;margin-bottom:-1px;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.filtro:hover{color:var(--fg)}
+.filtro[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--acc)}
+/* lista VIP + desconto: um "ingresso" de duas partes, com picote entre elas */
+.duplo{display:flex;flex-direction:column;width:100%;flex:1}
+.duplo .btn{width:100%;margin:0}
+.duplo .btn.line{border-color:var(--acc);border-top:1px dashed #00000066;color:var(--acc);background:#c8ff2e14;min-height:38px}
+.duplo .btn.line:hover{background:var(--acc);color:var(--bg)}
+.acts .duplo{flex-direction:row}.acts .duplo .btn.line{border-top:1px solid var(--acc);border-left:1px dashed #00000066}
+.sticky .duplo{flex-direction:row}.sticky .duplo .btn.line{border-top:1px solid var(--acc);border-left:1px dashed #00000066}
+@media (min-width:640px){.cg .name{font-size:17px}.cg .btn{font-size:11.5px}}
+.count{color:var(--acc);font-size:12px;white-space:nowrap;text-transform:uppercase;padding-bottom:4px}
+.chips-bar{position:sticky;top:calc(var(--head) + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);padding:10px 0 14px;margin-bottom:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--gx));margin-right:calc(-1 * var(--gx));padding-left:var(--gx);padding-right:var(--gx)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:50px;min-width:64px;border:1px solid var(--line);padding:5px 12px;font-size:13px;font-weight:700;line-height:1.15;color:var(--fg);text-transform:uppercase}
+.chip small{font-size:10px;font-weight:500;color:var(--muted)}
+.chip:hover{border-color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.chip[aria-pressed="true"] small{color:#000a}
+.grid{display:grid;grid-template-columns:1fr;gap:40px 20px}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:flex;flex-direction:column;min-width:0}
+.card.out{opacity:.55}
+.card .art{display:block;position:relative;background:var(--surface-2);overflow:hidden}
+.card .art .arte-box,.card .art .arte{transition:transform .5s ease}
+@media (hover:hover){.card .art:hover .arte-box,.card .art:hover > .arte{transform:scale(1.025)}}
+.arte{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+/* qualquer arte cabe em 4:5: a arte inteira no meio e o fundo feito com ela mesma, desfocada */
+.arte-box{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--surface-2)}
+.arte-box .fundo{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(22px) brightness(.5) saturate(1.2)}
+.arte-box .arte{position:relative;height:100%;object-fit:contain}
+.ph{display:grid;place-items:center;font-weight:800;color:#ffffff30;text-align:center;line-height:1;padding:16px;font-size:36px;text-transform:uppercase;letter-spacing:-.06em;overflow-wrap:anywhere;background:#111}
+/* faixas sobre a arte: data embaixo à direita (cor de destaque) e aviso em cima à esquerda */
+.faixa{position:absolute;z-index:2;font-size:11px;font-weight:700;text-transform:uppercase;padding:7px 10px;line-height:1.2}
+.faixa.data{right:10px;bottom:10px;background:var(--acc);color:var(--acc-ink)}
+.faixa.alto{left:10px;top:10px;background:#000;color:#fff}
+.faixa.alto.esg{background:var(--red);color:#000}
+.faixa.alto.vir{background:#000;color:var(--acc);border:1px solid var(--acc)}
+.card .body{padding:14px 0 0;display:flex;flex-direction:column;gap:10px;flex:1}
+.marca{font-size:12px;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:-8px}
+.card .name{font-weight:800;font-size:22px;line-height:1.02;margin:0;letter-spacing:-.06em;text-transform:uppercase}
+.card .name a:hover{color:var(--acc)}
+.card .where{color:var(--muted);font-size:12px;margin-top:-6px;text-transform:uppercase}
+.selos{display:flex;flex-wrap:wrap;gap:4px 12px}
+.selo{display:inline-flex;align-items:center;font-size:11.5px;font-weight:500;color:var(--fg);white-space:nowrap;text-transform:uppercase}
+.selo::before{content:"["}.selo::after{content:"]"}
+.selo.quando{color:var(--fg)}
+.selo.vip,.selo.cupom,.selo.lote,.selo.dest{color:var(--acc)}
+.selo.esg{color:var(--red)}
+.selo.aviso{color:var(--fg);font-weight:700}
+.selo.apagado{color:var(--muted)}
+.card .acts{display:flex;gap:8px;padding-top:4px}
+.card .pe{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.card .acts .btn{flex:1;min-height:48px;font-size:12px;padding:0 12px}
+.empty{color:var(--muted);margin:8px 0 0;text-transform:uppercase;font-size:12px}
+
+/* cupom */
+.cupom-box{display:flex;align-items:center;gap:10px;border:1px dashed var(--acc);padding:8px 8px 8px 14px}
+.cupom-box .cod{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.cupom-box .cod small{color:var(--muted);font-size:10.5px;text-transform:uppercase}
+.cupom-box .cod b{font-size:18px;font-weight:800;letter-spacing:.02em;color:var(--acc)}
+.cupom-box .copy{margin-left:auto;min-height:40px;padding:0 14px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:11.5px;text-transform:uppercase;flex:none}
+
+/* como funciona */
+.passos{display:grid;gap:0;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media (min-width:760px){.passos{grid-template-columns:repeat(3,1fr);border-top:0}}
+.passo{border-bottom:1px solid var(--line);padding:22px 0;display:flex;flex-direction:column;gap:10px}
+@media (min-width:760px){.passo{border:1px solid var(--line);border-left-width:0;padding:22px}.passo:first-child{border-left-width:1px}}
+/* compacto: número, título e texto em poucas linhas */
+#como{padding-top:52px}#como .sec-h{margin-bottom:14px}
+.passo{display:grid;grid-template-columns:44px 1fr;column-gap:8px;row-gap:2px;padding:14px 0;align-items:baseline}
+.passo .n{grid-row:span 2}
+@media (min-width:760px){#como{padding-top:64px}.passo{padding:18px 20px}}
+.passo .n{font-size:13px;color:var(--acc);font-weight:500}
+.passo h3{font-weight:800;font-size:20px;letter-spacing:-.06em;margin:0;text-transform:uppercase}
+.passo p{margin:0;color:var(--muted);font-size:13px}
+
+/* Grandes eventos (Carnaval, Farraial...): um card por marca com os dias dentro. Colunas "Grande evento" e "Marca da festa" da planilha */
+.ge-grid{display:grid;gap:28px}
+@media (min-width:900px){.ge-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}}
+.ge{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface)}
+.ge-art{position:relative;display:block;aspect-ratio:1200/628;overflow:hidden;background:var(--surface-2)}
+.ge-art img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+.ge-art .faixa.data{position:absolute;right:0;bottom:0;background:var(--acc);color:var(--acc-ink);font-size:11px;font-weight:700;text-transform:uppercase;padding:6px 10px}
+.ge-body{padding:16px;display:flex;flex-direction:column;gap:10px}
+.ge-body h3{font-weight:800;font-size:26px;line-height:1;margin:0;letter-spacing:-.06em;text-transform:uppercase}
+.ge-body .where{color:var(--muted);font-size:12px;text-transform:uppercase;margin-top:-4px}
+.ge-dias{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--line)}
+.ge-dias li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+.ge-q{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ge-q b{font-size:12px;text-transform:uppercase;color:var(--acc);font-weight:700}
+.ge-q span{font-size:13px;text-transform:uppercase;font-weight:700;line-height:1.2}
+.ge-q small{font-size:11px;color:var(--muted);text-transform:uppercase}
+.ge-q:hover span{text-decoration:underline}
+.ge-dias .btn{min-height:40px;font-size:11px;padding:0 12px;flex:none;gap:6px}
+.ge-dias li.on .ge-q b{color:var(--fg)}
+/* faixa do canal: bloco inteiro na cor de destaque */
+.banda{background:var(--acc);color:var(--acc-ink);margin-top:72px;padding-top:44px;padding-bottom:44px}
+.banda .wrap{display:grid;gap:18px;align-items:end}
+@media (min-width:760px){.banda .wrap{grid-template-columns:1fr auto}}
+.banda .eyebrow{color:#000b}
+.banda h2{max-width:18ch}
+.banda p{margin:10px 0 0;max-width:52ch;font-size:13px}
+.banda .grande{font-weight:800;font-size:clamp(48px,11vw,104px);line-height:.85;letter-spacing:-.08em;text-transform:uppercase}
+@media (max-width:759px){.banda .grande{margin-top:28px}}
+.banda .btn{background:#000;color:#fff;margin-top:18px}
+.banda .btn:hover{background:#fff;color:#000}
+
+/* por trás da lista */
+.sobre{display:grid;grid-template-columns:1fr;gap:18px;border-top:1px solid var(--line);padding-top:22px}
+@media (min-width:860px){.sobre{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px}}
+.sobre .prazer{font-size:clamp(40px,11vw,96px);line-height:.9;margin-top:10px}
+.sobre-tx p{color:var(--muted);margin:0 0 14px;max-width:60ch;font-size:14px}
+.sobre-tx p.abre{color:var(--fg);font-size:clamp(17px,4.4vw,22px);font-weight:700;line-height:1.3;letter-spacing:-.03em}
+.sobre-tx p.fim{color:var(--fg);font-weight:700}
+.sobre .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px}
+.sobre .ig{display:inline-flex;align-items:center;gap:8px;font-weight:700;min-height:44px;text-transform:uppercase;font-size:13px;border-bottom:1px solid currentColor}
+.sobre .ig:hover{color:var(--acc)}
+
+footer{margin-top:80px;padding:28px 0 96px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer .marca-f{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:800;letter-spacing:-.04em}
+footer .marca-f img{width:24px}
+footer .draft{flex:1 1 100%;border:1px dashed var(--line);padding:10px 12px;text-transform:none;font-size:12px}
+footer .draft b{color:var(--acc)}
+footer .draft button{color:var(--acc);text-decoration:underline;font-size:12px}
+
+/* últimas oportunidades */
+.rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin-left:calc(-1 * var(--gx));margin-right:calc(-1 * var(--gx));padding-left:var(--gx);padding-right:var(--gx)}
+.rail::-webkit-scrollbar{display:none}
+.opp{flex:none;width:min(82%,340px);scroll-snap-align:start;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;border:1px solid var(--line);padding:10px}
+.opp:hover{border-color:#ffffff40}
+.opp .btn{min-height:42px;font-size:11.5px;padding:0 10px;margin-top:8px;width:100%}
+.opp .th{width:96px}
+.opp .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.opp b{font-weight:800;font-size:16px;line-height:1.05;letter-spacing:-.05em;text-transform:uppercase}
+.opp small{color:var(--muted);font-size:11px;text-transform:uppercase}
+.opp .tag{white-space:normal;font-size:11px}
+@media (min-width:980px){.rail{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}.opp{width:auto}}
+
+/* marcas parceiras: duas faixas que rolam sozinhas (cabem 30+ marcas sem alongar a página) */
+.marcas{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-left:calc(-1 * var(--gx));margin-right:calc(-1 * var(--gx));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.fita{overflow:hidden;border-bottom:1px solid var(--line)}
+.trilho{display:flex;width:max-content;animation:rola var(--dur,60s) linear infinite}
+.fita.volta .trilho{animation-direction:reverse}
+.marcas:hover .trilho{animation-play-state:paused}
+@keyframes rola{to{transform:translateX(-50%)}}
+.marcas span{flex:none;width:clamp(150px,22vw,230px);height:clamp(84px,10vw,110px);border-right:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:16px 22px;font-weight:800;font-size:clamp(14px,3.6vw,18px);letter-spacing:-.05em;text-transform:uppercase;color:var(--muted)}
+.marcas .mc img{max-width:100%;max-height:clamp(44px,5.5vw,62px);width:auto;height:auto;object-fit:contain}
+.marcas .tot{font-size:11px;color:var(--muted);text-transform:uppercase;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.fita{overflow-x:auto}.trilho{animation:none}}
+
+/* trabalhe comigo */
+.trab{border:1px solid var(--fg);padding:26px 20px;display:grid;gap:26px}
+@media (min-width:860px){.trab{grid-template-columns:1fr 1.25fr;padding:40px;gap:40px}}
+.trab h2{max-width:16ch}
+.nums{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 22px}
+.nums div{padding:14px 0;display:flex;flex-direction:column;gap:4px}
+.nums div+div{border-left:1px solid var(--line);padding-left:16px}
+.nums b{font-size:clamp(36px,9vw,56px);font-weight:800;letter-spacing:-.07em;line-height:.9;color:var(--acc);text-transform:uppercase}
+.nums span{font-size:11px;text-transform:uppercase;color:var(--muted)}
+.trab .lead{margin:14px 0 22px;color:var(--fg);font-size:14px;max-width:44ch}
+.trab ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.trab ul{align-content:center}
+.trab li{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:6px;align-content:start}
+.trab li:last-child{border-bottom:1px solid var(--line)}
+.trab li b{font-size:12px;color:var(--acc);font-weight:500;text-transform:uppercase}
+.trab li span{font-size:13px;color:var(--muted)}
+
+/* perguntas frequentes */
+/* FAQ fechado: só o título aparece; clicando, abre a lista de perguntas */
+.faq-tudo>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.faq-tudo>summary::-webkit-details-marker{display:none}
+.faq-tudo>summary h2{margin:0}
+.faq-abre{flex:none;width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;color:var(--acc);font-size:22px;line-height:1}
+.faq-abre::before{content:"+"}
+.faq-tudo[open] .faq-abre::before{content:"−"}
+.faq-tudo>summary:hover .faq-abre{border-color:var(--acc)}
+.faq{border-top:0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;padding:14px 0;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:-.03em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-size:20px;font-weight:400;flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq summary:hover{color:var(--acc)}
+.faq p{margin:0 0 18px;color:var(--muted);font-size:13px;max-width:70ch}
+
+/* minhas listas (na conta) */
+.meus-t{margin:2px 0 0;font-size:30px;font-weight:800;text-transform:uppercase;letter-spacing:-.06em}
+.meus-abas{margin:0 0 4px;flex-shrink:0}
+.sheet>*{flex-shrink:0}
+.evento .btn.line{border-color:var(--acc);color:var(--acc);justify-content:center;text-align:center}
+.evento{border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px}
+.evento .st{font-size:11.5px;color:var(--acc);text-transform:uppercase;font-weight:700}.evento .st.off{color:var(--muted)}
+.evento .nm{font-size:18px;text-transform:uppercase;letter-spacing:-.04em}
+.evento small{color:var(--muted);font-size:11.5px;text-transform:uppercase}
+.evento .rg{font-size:13px;font-weight:700}
+.evento .nomes{font-size:12px;color:var(--muted)}
+.evento .btn{margin-top:6px}
+.evento.off .nm{color:var(--muted)}
+.evento .cancelar{align-self:center;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.cancela{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}.cancela p{margin:0;font-size:12.5px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts2 .btn{margin:0}
+.minhas{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.minhas a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.minhas a b{text-transform:uppercase;font-size:13px}
+.minhas a small{color:var(--muted);font-size:11px;text-transform:uppercase;grid-column:1}
+.minhas a i{font-style:normal;font-size:11px;text-transform:uppercase;color:var(--acc);grid-row:1/3;grid-column:2;align-self:center}
+.minhas a i.passou{color:var(--muted)}
+
+/* página da festa */
+.page{position:fixed;inset:0;background:var(--bg);z-index:40;overflow-y:auto;padding-top:env(safe-area-inset-top,0px)}
+.page .inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:18px;padding-block:0 150px}
+.page .col-arte{position:relative}
+@media (min-width:900px){.page .inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:start}.page .col-arte{position:sticky;top:76px}.page .bar-top{grid-column:1/-1}}
+.page .col-txt{display:flex;flex-direction:column;gap:16px;min-width:0}
+.bar-top{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:6;padding:10px 0;background:var(--bg)}
+.circle{min-width:44px;height:44px;border:1px solid var(--line);display:inline-grid;place-items:center;font-size:12px;font-weight:700;text-transform:uppercase;padding:0 14px;gap:8px}
+.circle:hover{border-color:var(--fg)}
+.page h3{font-weight:800;font-size:clamp(30px,7vw,46px);line-height:.95;margin:0;letter-spacing:-.07em;text-transform:uppercase}
+.beneficios{border:1px solid var(--acc);padding:18px;display:flex;flex-direction:column;gap:8px}
+.beneficios .k{font-size:11px;color:var(--acc);text-transform:uppercase}
+.beneficios h4{margin:0;font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:-.05em}
+.beneficios ul{list-style:none;margin:2px 0 4px;padding:0;display:grid;gap:8px}
+.beneficios li{display:flex;gap:10px;font-size:14px;font-weight:700}
+.beneficios li::before{content:"✓";color:var(--acc);flex:none}
+.beneficios .regras{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px;margin-bottom:4px}
+.beneficios .regras p{margin:0;color:var(--muted);font-size:12.5px}
+.beneficios .fecha{font-size:15px;text-transform:uppercase}
+.mapa.mapa-rasc{filter:none;height:auto;min-height:120px;display:flex;flex-direction:column;border:1px dashed var(--line);background:transparent}
+.mapa-rasc{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px;border:1px dashed var(--line);color:var(--muted);text-decoration:none}
+.mapa-rasc span{color:var(--fg);font-weight:700;text-transform:uppercase}
+.info{border-top:1px solid var(--line);padding:14px 0 2px;display:flex;flex-direction:column;gap:4px}
+.info .k{font-size:11px;color:var(--acc);text-transform:uppercase}
+.info .t{font-weight:700;text-transform:uppercase;font-size:14px}
+.info .s{color:var(--muted);font-size:13px}
+.info .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mapa{width:100%;height:220px;border:0;margin-top:12px;background:var(--surface-2);display:block;filter:grayscale(1) invert(.92) contrast(.9)}
+.cookies{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;max-width:560px;margin:0 auto;background:#000;border:1px solid var(--fg);padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px}
+.cookies span{flex:1 1 100%}
+.cookies .btn{flex:1;min-height:42px;font-size:12px}
+.estilos{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.estilos legend{font-size:11px;color:var(--muted);margin-bottom:8px;padding:0;text-transform:uppercase}
+.estilos label{display:inline-flex;flex-direction:row;color:var(--fg)}
+.estilos input{position:absolute;opacity:0;pointer-events:none}
+.opc{font-style:normal;opacity:.7;text-transform:none}
+.estilos label span{border:1px solid var(--line);padding:8px 12px;font-size:12px;cursor:pointer;text-transform:uppercase}
+.estilos label input:checked+span{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+.estilos input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.pill{border:1px solid var(--line);padding:0 14px;min-height:40px;display:inline-flex;align-items:center;font-size:11.5px;text-transform:uppercase;font-weight:700}
+.pill:hover{border-color:var(--fg)}
+.desc{margin:0;font-size:14px}
+.rules{border:1px solid var(--acc)!important;padding:14px!important}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgb(0 0 0 / .94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sticky .in{max-width:1100px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:flex-end}
+.sticky .price{flex:none;display:flex;flex-direction:column;font-size:10.5px;color:var(--muted);line-height:1.2;text-transform:uppercase;margin-right:auto}
+.sticky .price b{color:var(--fg);font-size:17px;font-variant-numeric:tabular-nums}
+.sticky .btn{flex:1;max-width:320px;padding:0 10px}
+
+/* Lista VIP e conta */
+.sheet-bg{position:fixed;inset:0;background:rgb(0 0 0 / .75);display:flex;align-items:flex-end;justify-content:center;z-index:60}
+@media (min-width:700px){.sheet-bg{align-items:center}}
+.sheet{width:100%;max-width:520px;background:#000;border:1px solid var(--fg);
+  padding:20px max(18px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px;max-height:92%;overflow:auto}
+.sheet h3{font-weight:800;font-size:26px;margin:0;line-height:1;letter-spacing:-.06em;text-transform:uppercase}
+.sheet .rules{border-radius:0!important;background:transparent!important;font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+.sheet label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:6px;text-transform:uppercase}
+.sheet input[type=text],.sheet input[type=tel],.sheet textarea{background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:0;padding:12px;font:inherit;font-size:16px;width:100%;text-transform:none}
+.sheet input:focus,.sheet textarea:focus{border-color:var(--acc);outline:none}
+.sheet textarea{min-height:110px;resize:vertical}
+.sheet .check{flex-direction:row;align-items:flex-start;gap:10px;text-transform:none;font-size:12.5px}
+.sheet .check input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:var(--acc)}
+.sheet .line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:var(--muted);text-transform:uppercase}
+.linkish{color:var(--acc);font-size:11.5px;text-decoration:underline;min-height:36px;text-transform:uppercase}
+.sheet .btn{width:100%}
+.note{color:var(--muted);font-size:11.5px;margin:0}
+.form-conta{display:flex;flex-direction:column;gap:inherit}
+.campo-senha{display:flex;align-items:stretch}.campo-senha input{flex:1;min-width:0}
+.ver-senha{flex:none;padding:0 12px;border:1px solid var(--line);border-left:0;font-size:11px;text-transform:uppercase;color:var(--muted)}
+.regras-senha{list-style:none;margin:-4px 0 0;padding:0;display:grid;gap:3px;font-size:11.5px;color:var(--muted)}
+.regras-senha li::before{content:"○ ";color:var(--muted)}
+.regras-senha li.ok{color:var(--fg)}.regras-senha li.ok::before{content:"✓ ";color:var(--acc)}
+.sheet .note .linkish,.sheet .check .linkish,.faq .linkish,footer .linkish{display:inline;padding:0;min-height:0;text-decoration:underline;text-underline-offset:3px;font:inherit;color:inherit}
+.sheet-bg.priv{z-index:120}
+.ou-sep{display:flex;align-items:center;gap:10px;margin:2px 0;font-size:11px;text-transform:uppercase;color:var(--muted)}
+.ou-sep::before,.ou-sep::after{content:"";flex:1;border-top:1px solid var(--line)}
+.g-btn{min-height:44px;display:flex;justify-content:center}.g-btn>*{width:100%}
+.g-falso{width:100%;gap:10px}.g-logo{width:20px;height:20px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:12px}
+.rasc-demo{border:1px dashed var(--acc);padding:10px;font-size:12px;margin:0}
+.politica{display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--muted)}
+.politica h4{margin:6px 0 0;color:var(--fg);font-size:12px;text-transform:uppercase}
+.politica p,.politica ul{margin:0}.politica ul{padding-left:18px}
+.politica .rasc{border:1px dashed var(--acc);padding:10px;color:var(--fg)}
+.done{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.done .big{font-size:44px;line-height:1;color:var(--acc);font-weight:800}
+.err{color:var(--red);font-size:12px;margin:0}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:var(--acc-ink);padding:12px 18px;font-size:12px;font-weight:700;text-transform:uppercase;z-index:80;max-width:calc(100% - 32px);text-align:center}
+@media (prefers-reduced-motion:no-preference){.page{animation:in .2s ease-out}@keyframes in{from{transform:translateY(16px)}}}
+</style>
+</head>
+<body>
+
+<header class="head" id="head"><div class="pad"><div class="wrap">
+  <a class="brand" href="#topo" aria-label="Início"><img id="logo" alt="" width="28" height="33"><b>João Siqueira convida</b></a>
+  <nav aria-label="Principal">
+    <a class="txt" href="#agenda">Agenda</a>
+    <a class="txt" href="#como">Como funciona</a>
+    <a class="txt" href="#trabalhe">Trabalhe comigo</a>
+    <a class="txt" data-canal="topo" href="#" target="_blank" rel="noopener">Canal</a>
+    <button class="btn canal" id="contaBtn" data-conta></button>
+  </nav>
+</div></div></header>
+
+<main id="topo">
+  <div class="hero">
+    <div class="foto" id="heroFoto"></div>
+    <div class="txt pad"><div class="wrap">
+      <h1>João Siqueira convida.</h1>
+      <p class="assina">by <a id="assina1" href="#" target="_blank" rel="noopener">@jonnes</a><i>|</i><a id="assina2" href="#" target="_blank" rel="noopener">@jonnesrp</a></p>
+      <p class="linha">Mais que festas. Conexões.</p>
+      <p class="sub">Agenda · Listas VIP · Benefícios exclusivos</p>
+      <div class="acts"><a class="btn gold" href="#agenda">Ver agenda <span class="seta" aria-hidden="true">↓</span></a><a class="btn line" data-canal="capa" href="#" target="_blank" rel="noopener">Canal no WhatsApp <span class="seta" aria-hidden="true">↗</span></a></div>
+    </div></div>
+  </div>
+
+  <div class="pad"><div class="wrap">
+    <section id="oportunidades" aria-labelledby="hOpp" hidden>
+      <div class="sec-h"><div><p class="eyebrow">Últimas oportunidades</p><h2 id="hOpp">Antes que acabe</h2></div><span class="count" id="countOpp"></span></div>
+      <div class="rail" id="rail"></div>
+    </section>
+
+    <section id="agenda" aria-labelledby="hAgenda">
+      <div class="sec-h"><div><p class="eyebrow">Agenda</p><h2 id="hAgenda">Próximos eventos</h2></div><div class="sec-dir"><span class="count" id="count"></span><div class="vistas" role="group" aria-label="Modo de ver a agenda">
+        <button class="vista" data-vista="grade" aria-label="Ver em grade" title="Grade"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg></button>
+        <button class="vista" data-vista="ampliado" aria-label="Ver ampliado" title="Ampliado"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2" y="1" width="12" height="14"/></svg></button>
+      </div></div></div>
+      <div class="chips-bar"><div class="filtros" id="filtros" role="toolbar" aria-label="Filtrar por benefício"></div><div class="chips" id="chips" role="toolbar" aria-label="Filtrar por data"></div></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="grandes" aria-labelledby="hGrandes" hidden>
+      <div class="sec-h"><div><p class="eyebrow">Grandes eventos</p><h2 id="hGrandes">Garanta com antecedência</h2></div><span class="count" id="countGE"></span></div>
+      <div class="ge-grid" id="geGrid"></div>
+    </section>
+
+    <section id="como" aria-labelledby="hComo">
+      <div class="sec-h"><div><p class="eyebrow">Como funciona</p><h2 id="hComo">Seu próximo rolê começa aqui.</h2></div></div>
+      <div class="passos">
+        <div class="passo"><span class="n">[01]</span><h3>Explore.</h3><p>Escolha seu próximo evento na minha curadoria.</p></div>
+        <div class="passo"><span class="n">[02]</span><h3>Aproveite.</h3><p>Confira os VIPs, descontos e benefícios disponíveis.</p></div>
+        <div class="passo"><span class="n">[03]</span><h3>Confirme.</h3><p>Inscreva-se na lista ou garanta seu ingresso.</p></div>
+      </div>
+    </section>
+  </div></div>
+
+  <section class="banda pad" aria-labelledby="hCanal"><div class="wrap">
+    <div>
+      <p class="eyebrow">Canal no WhatsApp</p>
+      <h2 id="hCanal">Saiba antes. Garanta primeiro.</h2>
+      <p>Liberações de VIPs, descontos exclusivos, novas festas e alertas de viradas de lote.</p>
+      <p>Sem conversas de grupo. Direto no seu WhatsApp.</p>
+      <a class="btn" data-canal="bloco" href="#" target="_blank" rel="noopener">Seguir o canal <span class="seta" aria-hidden="true">↗</span></a>
+    </div>
+    <div class="grande">Não fique<br>de fora.</div>
+  </div></section>
+
+  <div class="pad"><div class="wrap">
+    <section id="sobre" aria-labelledby="hSobre">
+      <div class="sobre">
+        <div>
+          <p class="eyebrow" id="hSobre">Por trás da lista</p>
+          <h2 class="prazer">Prazer, Jonnes.</h2>
+        </div>
+        <div class="sobre-tx">
+          <p class="abre">Sou João Siqueira, mas provavelmente você me conhece como Jonnes.</p>
+          <p>Há mais de 10 anos trabalho com eventos e relações públicas, construindo relações com o público, produtores e marcas em São Paulo e pelo Brasil.</p>
+          <p>Mais do que divulgar festas, meu trabalho é aproximar pessoas de experiências que fazem sentido para elas.</p>
+          <p>Este espaço reúne minha curadoria, minhas parcerias e os benefícios que conquistei ao longo dessa trajetória para compartilhar com você.</p>
+          <p class="fim">Nos vemos na pista.</p>
+          <div class="links">
+            <a class="ig" id="igLink" href="#" target="_blank" rel="noopener"><span id="igNome"></span> <span aria-hidden="true">↗</span></a>
+            <a class="ig" id="igLink2" href="#" target="_blank" rel="noopener"><span id="igNome2"></span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="parceiros" aria-labelledby="hParc">
+      <div class="sec-h"><div><p class="eyebrow">Trajetória</p><h2 id="hParc">Marcas e eventos que fazem parte da minha história.</h2></div></div>
+      <div class="marcas" id="marcas" aria-label="Marcas e eventos parceiros"></div>
+    </section>
+
+    <section id="trabalhe" aria-labelledby="hTrab">
+      <div class="trab">
+        <div>
+          <p class="eyebrow">Para produtores e marcas</p>
+          <h2 id="hTrab">Vamos conectar seu evento ao público certo.</h2>
+          <p class="lead">Mais de uma década de experiência em relações públicas, curadoria, desenvolvimento de público e divulgação estratégica de eventos.</p>
+          <div class="nums">
+            <div><b>10+</b><span>Anos de experiência</span></div>
+            <div><b id="numMailing"></b><span>Contatos no mailing</span></div>
+          </div>
+          <a class="btn gold" id="contatoBtn" href="#" target="_blank" rel="noopener">Vamos conversar <span class="seta" aria-hidden="true">↗</span></a>
+        </div>
+        <ul>
+          <li><b>[Divulgação estratégica]</b><span>Comunicação multicanal direcionada ao perfil de cada evento.</span></li>
+          <li><b>[Desenvolvimento de público]</b><span>Curadoria, relacionamento, mobilização e fidelização de público.</span></li>
+          <li><b>[Gestão de acessos]</b><span>Organização de listas VIP, convites estratégicos e relacionamento com convidados.</span></li>
+          <li><b>[Inteligência de público]</b><span>Acompanhamento de indicadores de interesse, conversão e presença, conforme os dados disponíveis.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="hFaq">
+      <details class="faq-tudo">
+        <summary><div><p class="eyebrow">Perguntas frequentes</p><h2 id="hFaq">Dúvidas</h2></div><span class="faq-abre" aria-hidden="true"></span></summary>
+      <div class="faq">
+          <details><summary>Como funciona a Lista VIP?</summary><p>Você cria sua conta uma única vez, escolhe a festa e coloca seu nome e o dos seus amigos. Na portaria, é só dizer o nome da lista que aparece na página da festa. O benefício vale até o horário informado em cada evento e está sujeito à lotação da casa.</p></details>
+          <details><summary>O que a Lista VIP garante?</summary><p>Depende de cada evento: pode ser entrada gratuita ou com desconto até um certo horário. As condições ficam descritas na página de cada festa.</p></details>
+          <details><summary>Posso chegar depois do horário do VIP?</summary><p>Pode, mas o benefício da lista vale só até o horário informado na página de cada festa. Depois dele, a entrada segue as condições da casa naquele momento. Cada evento define o seu horário.</p></details>
+          <details><summary>Estar na lista garante minha entrada?</summary><p>A lista dá o benefício descrito na página da festa, mas a entrada depende da lotação da casa e das regras de acesso de cada evento, como idade mínima, documento e política da produção.</p></details>
+          <details><summary>Preciso apresentar algum comprovante na portaria?</summary><p>Em geral, as casas pedem um documento oficial com foto. Na maioria das listas basta dizer o nome indicado na página da festa. Se o evento pedir algo a mais, isso aparece nas informações daquela festa.</p></details>
+          <details><summary>Posso colocar o nome de um acompanhante?</summary><p>Na maioria das listas, sim: na hora de entrar na lista você escreve o nome e sobrenome de cada pessoa, um por linha. Algumas festas limitam a quantidade de nomes ou pedem regras extras para os convidados, e isso aparece na página do evento.</p></details>
+          <details><summary>O que acontece se a lista estiver esgotada?</summary><p>Quando a lista de uma festa esgota ou encerra, o botão da lista sai da página e você ainda pode garantir o ingresso pelo link, com desconto quando houver. Para saber das próximas listas antes, siga o canal no WhatsApp.</p></details>
+          <details><summary>Preciso seguir algum perfil?</summary><p>Depende da festa. Quando a lista pede, o perfil a seguir aparece na página do evento. Na maioria das festas é o @<span class="igRp"></span>.</p></details>
+          <details><summary>Como uso o desconto no ingresso?</summary><p>Em algumas plataformas o desconto já vai aplicado no link. Em outras, copie o cupom e cole na hora de pagar. O site avisa qual é o caso em cada festa.</p></details>
+          <details><summary>Comprei o ingresso. E agora?</summary><p>O ingresso é emitido pela plataforma oficial do evento (Sympla, Shotgun, Gandaya e outras). Dúvidas sobre o ingresso, troca ou reembolso são resolvidas com a plataforma ou a produção.</p></details>
+          <details><summary>Como solicito o reembolso de um ingresso?</summary><p>O reembolso é pedido na plataforma onde você comprou (Sympla, Shotgun, Gandaya e outras) e segue a política de cancelamento de cada evento. Normalmente o pedido fica na área "Meus ingressos" da própria plataforma.</p></details>
+          <details><summary>Como cancelo minha inscrição?</summary><p>Entre na sua conta e abra "Meus eventos". Em cada festa tem o botão "Cancelar minha inscrição", que tira os nomes da lista enquanto as inscrições estão abertas. Depois que fecharem, avise o Jonnes pelo WhatsApp.</p></details>
+          <details><summary>Onde vejo as listas em que estou?</summary><p>Entre na sua conta (botão no topo do site) e abra "Meus eventos": lá ficam as festas em que você se inscreveu, os nomes na lista, as regras de cada uma e o histórico.</p></details>
+          <details><summary>Esqueci minha senha</summary><p>Em "Entrar", toque em "Esqueci minha senha" e receba um código no seu e-mail. Com ele você entra na conta e pode criar uma senha nova em "Minha conta".</p></details>
+          <details><summary>O que acontece com os meus dados?</summary><p>Eles são usados para gerenciar seu cadastro, suas inscrições e os benefícios. Os dados necessários (como o nome na lista) podem ser compartilhados com a organização dos eventos em que você se inscrever. Você pode pedir cópia, correção ou exclusão a qualquer momento. Detalhes na <button class="linkish" data-privacidade>Política de Privacidade</button>.</p></details>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      <span class="marca-f"><img id="logo2" alt="" width="24" height="28">JOÃO SIQUEIRA CONVIDA</span>
+      <span>São Paulo, Brasil · <button class="linkish" data-privacidade>Política de Privacidade</button></span>
+      
+    </footer>
+  </div></div>
+</main>
+
+<a class="flutua fora" id="flutua" href="#agenda">Agenda <i id="flutuaN"></i></a>
+
+<div id="pageRoot"></div>
+<div id="sheetRoot"></div><div id="privRoot"></div>
+
+<script src="dados.js"></script>
+<script>
+// ===== Fácil de trocar =====
+const INSTA="jonnesrp";                         // Instagram das festas (todo dia), sem o @
+const INSTA_PESSOAL="jonnes";                   // Instagram pessoal (festas exclusivas e rotina)
+const INSTA_LISTA="jonnesrp";                   // @ que a pessoa precisa seguir para validar a Lista VIP
+const CANAL="https://whatsapp.com/channel/0029VbDE0MF0QeapPhq5eY2O";
+const FOTO_CAPA="capa-jonnes.jpg";                     // foto da capa (no site publicado: "capa-jonnes.jpg"). Vazio = capa sem foto.
+const LOGO="logo.png";
+const RASCUNHO=false;                     // true = rascunho: conta e lista ficam só no celular
+// Endereço do Apps Script da planilha (apps-script/Code.gs). Com ele, conta e Lista VIP gravam na planilha de verdade.
+const VIP_ENDPOINT=RASCUNHO?"":"https://script.google.com/macros/s/AKfycbzWp8cNQLw1oH0Q-GArUseRsbfwYdYhMkVUIWj8UhSuxC5gag-oYvx5WVigrTMb6CZf8w/exec";
+const CONTA_ON=RASCUNHO||!!VIP_ENDPOINT;
+// Contato comercial (seção "Trabalhe comigo"). Trocar por WhatsApp (https://wa.me/55DDDNUMERO) ou e-mail (mailto:...).
+const CONTATO_COMERCIAL="https://wa.me/5519993585258?text="+encodeURIComponent("Olá, Jonnes! Vim pelo seu site e quero conversar sobre um evento.");
+// Número do mailing (seção "Trabalhe comigo"). Editável aqui; VALIDAR com o Jonnes antes de publicar.
+const MAILING="5 mil";
+// Marcas e eventos parceiros (seção "Trajetória"), na ordem em que aparecem
+const PARCEIROS=["Cardume","Balaia","FunClube","Chá da Alice","FarraFunk","Fuá","Furduncinho","UltraLounge","Javali","Let's Up","HE.SHE.THEY.","RUSH"];
+const ESTILOS=["Pop","Funk","Eletrônica","House e Techno","Sertanejo","Samba e Pagode","Axé e Brasilidades","Rock e Indie"];
+// Google Analytics (conta "João Siqueira convida", fluxo Site). Só liga no site publicado e respeita o aviso de cookies.
+const GA_ID=RASCUNHO?"":"G-H2K0G717HN";
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+function ev(nome,params){try{gtag("event",nome,params||{})}catch(_){}}
+if(GA_ID){
+  gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+  let ok=null;try{ok=localStorage.getItem("jonnes-cookies")}catch(_){}
+  if(ok==="sim")gtag("consent","update",{analytics_storage:"granted"});
+  gtag("js",new Date());gtag("config",GA_ID);
+  const sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(sc);
+  if(!ok)addEventListener("DOMContentLoaded",()=>{const b=document.createElement("div");b.className="cookies";b.setAttribute("role","region");b.setAttribute("aria-label","Cookies");
+    b.innerHTML='<span>Usamos cookies só para contar visitas e cliques do site.</span><button class="btn ghost" data-cookies="nao">Recusar</button><button class="btn gold" data-cookies="sim">Aceitar</button>';
+    document.body.appendChild(b)});
+}
+// Artes já no formato padrão 4:5 (1080x1350), feitas com artes/padronizar_arte.py
+const IMG={"anitta": "flyers/anitta.jpg", "balaia-solidaria": "flyers/balaia-solidaria.jpg", "botadona-no-fua": "flyers/botadona-no-fua.jpg", "cardume": "flyers/cardume.jpg", "cdp-summer-is-calling": "flyers/cdp-summer-is-calling.jpg", "cha": "flyers/cha.jpg", "farrafunk-2000": "flyers/farrafunk-2000.jpg", "fua": "flyers/fua.jpg", "fua-de-quinta-com-danny-bond": "flyers/fua-de-quinta-com-danny-bond.jpg", "fuafoto": "flyers/fuafoto.jpg", "furd": "flyers/furd.jpg", "furduncinho-06-12": "flyers/furduncinho-06-12.jpg", "furduncinho-29-11": "flyers/furduncinho-29-11.jpg", "furduncinho-no-fua": "flyers/furduncinho-no-fua.jpg", "hst": "flyers/hst.jpg", "javali": "flyers/javali.jpg", "letsup": "flyers/letsup.jpg", "rupaul": "flyers/rupaul.jpg", "rush": "flyers/rush.jpg", "sambalaia": "flyers/sambalaia.jpg", "sertanejo-no-fua": "flyers/sertanejo-no-fua.jpg", "verano": "flyers/verano.jpg"};
+// Logos das marcas parceiras: w = logo branco (marcas/logo_branco.py), c = print original colorido (aparece ao passar o mouse)
+const MARCAS={"balaia": {"w": "marcas/balaia-branco.png", "c": "marcas/balaia.jpg"}, "cardume": {"w": "marcas/cardume-branco.png", "c": "marcas/cardume.jpg"}, "cha-da-alice": {"w": "marcas/cha-da-alice-branco.png", "c": "marcas/cha-da-alice.jpg"}, "farrafunk": {"w": "marcas/farrafunk-branco.png", "c": "marcas/farrafunk.jpg"}, "fua": {"w": "marcas/fua-branco.png", "c": "marcas/fua.jpg"}, "funclube": {"w": "marcas/funclube-branco.png", "c": "marcas/funclube.jpg"}, "furduncinho": {"w": "marcas/furduncinho-branco.png", "c": "marcas/furduncinho.jpg"}, "he-she-they": {"w": "marcas/he-she-they-branco.png", "c": "marcas/he-she-they.jpg"}, "javali": {"w": "marcas/javali-branco.png", "c": "marcas/javali.jpg"}, "let-s-up": {"w": "marcas/let-s-up-branco.png", "c": "marcas/let-s-up.jpg"}, "rush": {"w": "marcas/rush-branco.png", "c": "marcas/rush.jpg"}, "ultralounge": {"w": "marcas/ultralounge-branco.png", "c": "marcas/ultralounge.jpg"}};
+// Cada linha = uma linha da planilha "Site - Festas" (no site publicado, lida direto da planilha)
+let LINHAS=LINHAS_COPIA;
+// Qual arte vai em qual festa (pelo nome da festa). No site publicado vale a coluna "Flyer (link)".
+const FLYER={"cardume-nye-27":"cardume","fua-quinta-de-verao":"fua","fua-ultimate-pop":"fuafoto","lets-up-5-anos":"letsup","cha-da-alice-verao":"cha","furduncinho":"furd","he-she-they-apresenta-cristobal-pesce":"hst","rush":"rush","sambalaia":"sambalaia","cardume-verano":"verano","festa-javali-14-anos":"javali","rupaul-ao-vivo":"rupaul","ensaios-da-anitta-2027":"anitta"};
+
+const slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const simV=v=>/^s(im)?$/i.test(String(v||"").trim());
+const dataISO=v=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(v||"").trim());return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:null};
+const dinheiro=v=>{v=String(v??"").trim();if(!v)return"";const n=Number(v.replace(/\./g,"").replace(",","."));return isNaN(n)?v:(n%1?n.toFixed(2).replace(".",","):String(n))};
+// código do cupom: coluna "Cupom para digitar"; senão "cupom XYZ" no texto do desconto; senão ?cupom= no link
+function acharCupom(cupom,desconto,link){
+  if(cupom) return {cod:cupom.toUpperCase(),noLink:false};
+  const m=/cupom\s+([a-z0-9_-]+)/i.exec(desconto||""); if(m) return {cod:m[1].toUpperCase(),noLink:new RegExp(m[1],"i").test(link||"")};
+  const q=/[?&]cupom=([^&#]+)/i.exec(link||""); if(q) return {cod:decodeURIComponent(q[1]).toUpperCase(),noLink:true};
+  return null;
+}
+// lê pelo nome da coluna (linha 1), então a ordem das colunas pode mudar. "Lote" e "% vendido" são opcionais.
+// "12/12/2026 18h" ou "12/12/2026 18:30" -> Date (sem hora = fim do dia)
+function dataHoraBr(v){const m=/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2})(?:h|:)?(\d{2})?)?/.exec(String(v||""));return m?new Date(+m[3],+m[2]-1,+m[1],m[4]?+m[4]:23,m[5]?+m[5]:(m[4]?0:59)):null}
+const instaLista=f=>((/@([a-z0-9._]+)/i.exec(f.vipExtra||"")||[])[1]||INSTA_LISTA).replace(/\.+$/,"");
+const listaNome=f=>/@[a-z0-9._]+/i.test(f.vipExtra||"")?"Lista do @"+instaLista(f):"Lista do Jonnes";
+const listaAberta=f=>f.vip&&!(f.vipFecha&&AGORA>f.vipFecha);
+function festasDaPlanilha(linhas){
+  const cab=linhas[0].map(h=>slug(String(h)));
+  const col=n=>cab.findIndex(h=>h.startsWith(n));
+  const K={nome:col("festa"),inicio:col("data-inicio"),fim:col("data-fim"),hora:col("hora-inicio"),horaFim:col("hora-fim"),local:col("local"),end:col("endereco"),selos:col("estilos"),desc:col("descricao"),plataforma:col("plataforma"),link:col("link-do-ingresso"),cupom:col("cupom"),desconto:col("desconto"),preco:col("preco"),vip:col("lista-vip"),vipAte:col("vip-ate"),vipExtra:col("regra-extra"),vipLink:col("link-da-lista"),destaque:col("destaque"),esgotado:col("esgotado"),aviso:col("aviso"),foto:col("flyer"),marca:col("marca"),fecha:col("lista-fecha"),lote:col("lote"),virada:col("virada"),cortLink:col("cortesia-link"),grande:col("grande-evento"),depoisVip:col("depois-do-vip"),cortAte:col("cortesia-ate"),vendido:cab.findIndex(h=>/vendido/.test(h))};
+  return linhas.slice(1).filter(l=>String(l[K.nome]||"").trim()).map(l=>{const c=k=>K[k]<0?"":String(l[K[k]]??"").trim();const id=slug(c("nome"));
+    const link=c("link")||"#";
+    return {id,nome:c("nome"),inicio:dataISO(c("inicio")),fim:dataISO(c("fim")),hora:c("hora"),horaFim:c("horaFim"),
+      local:c("local"),end:c("end")||c("local"),estilos:c("selos").split(",").map(x=>x.trim()).filter(Boolean),desc:c("desc"),plataforma:c("plataforma"),
+      link,cupom:acharCupom(c("cupom"),c("desconto"),link),desconto:c("desconto"),preco:dinheiro(c("preco")),vip:simV(c("vip"))&&(CONTA_ON||!!c("vipLink")),vipLink:c("vipLink"),vipAte:c("vipAte"),marca:c("marca"),vipFecha:dataHoraBr(c("fecha")),vipFechaHora:/\d{4}\D+\d{1,2}\s*(h|:)/i.test(c("fecha")),depoisVip:c("depoisVip"),vipExtra:c("vipExtra"),
+      destaque:simV(c("destaque")),esgotado:simV(c("esgotado")),aviso:c("aviso"),lote:c("lote"),virada:dataHoraBr(c("virada")),cortesia:c("cortLink"),cortAte:dataHoraBr(c("cortAte")),vendido:c("vendido").replace("%",""),grande:c("grande"),
+      arte:c("foto")||(FLYER[id]&&IMG[FLYER[id]])||IMG[id]||(RASCUNHO?"":`flyers/${id}.jpg`)}});
+}
+let FESTAS=festasDaPlanilha(LINHAS);
+let AGORA=new Date();
+let HOJE=new Date(AGORA.getFullYear(),AGORA.getMonth(),AGORA.getDate(),12);
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESF=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const DIA=["dom","seg","ter","qua","qui","sex","sáb"];
+const DIAF=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const d=s=>new Date(s+"T12:00:00");
+const p2=n=>String(n).padStart(2,"0");
+const iso=x=>`${x.getFullYear()}-${p2(x.getMonth()+1)}-${p2(x.getDate())}`;
+const curta=s=>`${d(s).getDate()} ${MES[d(s).getMonth()]}`;
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function quandoSelo(f){ if(!f.inicio) return "Data a confirmar"; if(f.fim) return `${curta(f.inicio)} → ${curta(f.fim)}`; const x=d(f.inicio); const dia=iso(x)===iso(HOJE)?"Hoje":cap(DIA[x.getDay()]); return `${dia}, ${curta(f.inicio)}${f.hora?" · "+f.hora:""}`; }
+function quandoLongo(f){ if(!f.inicio) return "Data a confirmar"; if(f.fim) return `De ${curta(f.inicio)} a ${curta(f.fim)}`; const x=d(f.inicio); return `${DIAF[x.getDay()]}, ${x.getDate()} de ${MESF[x.getMonth()]}${f.hora?" · "+f.hora:""}`; }
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const marcaTag=f=>f.marca&&slug(f.marca)!==slug(f.nome)?`<span class="marca">[${esc(f.marca)}]</span>`:"";
+const arte=f=>f.arte?`<div class="arte-box"><img class="fundo" src="${esc(f.arte)}" alt="" aria-hidden="true" loading="lazy"><img class="arte" src="${esc(f.arte)}" alt="Arte da festa ${esc(f.nome)}" loading="lazy" width="1080" height="1350" onerror="this.onerror=null;this.parentNode.outerHTML='<div class=&quot;arte ph&quot; aria-hidden=&quot;true&quot;></div>'"></div>`:`<div class="arte ph" aria-hidden="true">${esc(f.nome)}</div>`;
+const hnum=h=>{const m=/^(\d+)h(\d+)?$/.exec(h||"");return m?+m[1]+(+m[2]||0)/60:null};
+function termina(f){const x=d(f.fim||f.inicio);const a=hnum(f.hora),b=hnum(f.horaFim);
+  if(f.fim){x.setHours(b??23,b==null?59:0,0,0);return x}
+  if(b!=null&&a!=null&&b<a){x.setDate(x.getDate()+1);x.setHours(Math.floor(b),(b%1)*60,0,0);return x}
+  if(b!=null){x.setHours(Math.floor(b),(b%1)*60,0,0);return x}
+  x.setDate(x.getDate()+1);x.setHours(6,0,0,0);return x}
+
+function selosCard(f,comData,comAviso){
+  const s=comData?[`<span class="selo quando">${esc(quandoSelo(f))}</span>`]:[];
+  if(f.esgotado) s.push(`<span class="selo esg">Esgotado</span>`);
+  else{
+    if(f.destaque) s.push(`<span class="selo dest">Destaque</span>`);
+    if(f.lote||f.vendido) s.push(`<span class="selo lote">${[f.lote?`Lote ${esc(f.lote)}`:"",f.vendido?`${esc(f.vendido)}% vendido`:""].filter(Boolean).join(" · ")}</span>`);
+    if(minhaLista(f.id)) s.push(`<span class="selo vip">Você está na lista</span>`);
+    else if(listaAberta(f)) s.push(`<span class="selo vip">Lista VIP</span>`);
+    else if(f.vip) s.push(`<span class="selo apagado">Lista encerrada</span>`);
+    if(f.cupom) s.push(`<span class="selo cupom">Cupom Jonnes</span>`);
+    else if(/%/.test(f.desconto)) s.push(`<span class="selo cupom">${esc(f.desconto)} off</span>`);
+    if(comAviso&&f.aviso) s.push(`<span class="selo aviso">${esc(f.aviso)}</span>`);
+    if(comAviso&&viradaTxt(f)) s.push(`<span class="selo lote">${esc(viradaTxt(f))}</span>`);
+  }
+  return s.length?`<div class="selos">${s.join("")}</div>`:"";
+}
+function cupomBox(f){
+  if(!f.cupom||f.esgotado) return "";
+  const dica=f.cupom.noLink?"Já vai aplicado no link":"Cole na hora de pagar";
+  return `<div class="cupom-box"><span class="cod"><small>${dica}</small><b>${esc(f.cupom.cod)}</b></span><button class="copy" data-cupom="${esc(f.cupom.cod)}">Copiar cupom</button></div>`;
+}
+// ---------- benefícios e botões (sem preço nos botões) ----------
+const temDesconto=f=>!!(f.cupom||/%|desconto/i.test(f.desconto||""));
+const cortesiaAberta=f=>!!f.cortesia&&!f.esgotado&&!(f.cortAte&&AGORA>f.cortAte);
+const ehFestival=f=>!!f.fim||/festival|r[eé]veillon/i.test([f.nome,(f.estilos||[]).join(" ")].join(" "));
+const seta=`<span class="seta" aria-hidden="true">↗</span>`;
+// com o % conhecido (coluna Desconto, ex.: "20%"), o botão diz o valor; sem saber quanto, "Garantir desconto"
+const pctDesconto=f=>((/(\d+(?:[.,]\d+)?)\s*%/.exec(f.desconto||""))||[])[1]||"";
+const textoComprar=f=>pctDesconto(f)?`Comprar com ${pctDesconto(f)}% off`:(temDesconto(f)?"Garantir desconto":"Garantir ingresso");
+const bComprar=(f,onde,cls)=>`<a class="btn ${cls}" data-comprar="${f.id}" data-onde="${onde}" ${f.cupom&&!f.cupom.noLink?`data-cupom="${esc(f.cupom.cod)}"`:""} href="${esc(f.link)}" target="_blank" rel="noopener">${textoComprar(f)} ${seta}</a>`;
+const bVip=(f,cls)=>`<button class="btn ${cls}" data-vip="${f.id}">Entrar na lista VIP</button>`;
+const bCort=(f,cls)=>`<a class="btn ${cls}" data-cortesia="${f.id}" href="${esc(f.cortesia)}" target="_blank" rel="noopener">Retirar cortesia ${seta}</a>`;
+// ação principal + segunda opção. Lista VIP e desconto juntos viram um "ingresso" de duas partes (.duplo)
+function acoes(f,onde){
+  if(f.esgotado) return `<a class="btn ghost" href="#${f.id}">Ver detalhes</a>`;
+  const vip=listaAberta(f)&&!minhaLista(f.id);
+  if(cortesiaAberta(f)) return `<div class="duplo">${bCort(f,"gold")}${bComprar(f,onde,"line")}</div>`;
+  if(vip&&temDesconto(f)) return `<div class="duplo">${bVip(f,"gold")}${bComprar(f,onde,"line")}</div>`;
+  if(vip) return bVip(f,"gold");
+  return bComprar(f,onde,"gold");
+}
+function botoesCard(f){const a=acoes(f,"card");return a.startsWith('<div class="duplo"')||f.esgotado?a:`${a}<a class="btn ghost" href="#${f.id}" style="flex:none;padding:0 16px">Info</a>`}
+// "Virada de lote em" (coluna da planilha): aparece até a hora da virada e some sozinho depois
+const viradaTxt=f=>{if(!f.virada||f.esgotado||f.virada<=AGORA)return "";const v=f.virada,hoje=iso(v)===iso(AGORA),hm=`${v.getHours()}h${v.getMinutes()?p2(v.getMinutes()):""}`;
+  return `Virada de lote ${hoje?"hoje":`${p2(v.getDate())}/${p2(v.getMonth()+1)}`}, ${hm}`};
+const faixas=f=>(f.esgotado?`<span class="faixa alto esg">Esgotado</span>`:(f.aviso?`<span class="faixa alto">${esc(f.aviso)}</span>`:(viradaTxt(f)?`<span class="faixa alto vir">${esc(viradaTxt(f))}</span>`:"")))+`<span class="faixa data">${esc(quandoSelo(f))}</span>`;
+// modo grade: arte, data, nome, benefícios e UM botão (lista VIP se aberta; senão ingresso, copiando o cupom se precisar digitar)
+function selosG(f){const s=[];if(f.esgotado)return `<div class="selos"><span class="selo esg">Esgotado</span></div>`;
+  if(cortesiaAberta(f))s.push(`<span class="selo vip">Cortesia</span>`);
+  if(minhaLista(f.id))s.push(`<span class="selo vip">Na lista</span>`);else if(listaAberta(f))s.push(`<span class="selo vip">VIP${f.vipAte?" até "+esc(f.vipAte):""}</span>`);
+  if(f.cupom||/%/.test(f.desconto))s.push(`<span class="selo cupom">${/%/.test(f.desconto)?esc(f.desconto)+" off":"Cupom"}</span>`);
+  return s.length?`<div class="selos">${s.join("")}</div>`:""}
+function cardG(f){
+  const b=`<div class="pe">${acoes(f,"grade")}</div>`;
+  return `<article class="card cg${f.esgotado?" out":""}"><a class="art" href="#${f.id}" aria-label="${esc(f.nome)}, ver detalhes">${arte(f)}${faixas(f)}</a>
+    <div class="body">${marcaTag(f)||`<span class="marca" aria-hidden="true">&nbsp;</span>`}<h3 class="name"><a href="#${f.id}">${esc(f.nome)}</a></h3><span class="where">${esc(f.local)}</span>${selosG(f)}${b}</div></article>`;
+}
+let vista=(()=>{try{return localStorage.getItem("jonnes-vista")}catch(_){return null}})()||"grade";
+function card(f){
+  return `<article class="card${f.esgotado?" out":""}"><a class="art" href="#${f.id}" aria-label="${esc(f.nome)}, ver detalhes">${arte(f)}${faixas(f)}</a>
+    <div class="body">${marcaTag(f)||`<span class="marca" aria-hidden="true">&nbsp;</span>`}<h3 class="name"><a href="#${f.id}">${esc(f.nome)}</a></h3><span class="where">${esc(f.local)}</span>${selosCard(f)}<div class="pe">${cupomBox(f)}<div class="acts">${botoesCard(f)}</div></div></div></article>`;
+}
+
+let filtro="todas",benef="todas";
+const GE_DIAS=14; // grande evento aparece também na agenda a partir de X dias antes
+const soGrande=f=>!!f.grande&&(d(f.inicio)-AGORA)/864e5>GE_DIAS;
+function ativas(){return FESTAS.filter(f=>f.inicio&&termina(f)>AGORA&&!soGrande(f)).sort((a,b)=>a.inicio.localeCompare(b.inicio)||(hnum(a.hora)||0)-(hnum(b.hora)||0)||(!!a.esgotado)-(!!b.esgotado))}
+// "Últimas oportunidades": lista VIP aberta, aviso (últimos ingressos, cortesia...) ou lote/% vendido
+function motivo(f){
+  if(viradaTxt(f)) return viradaTxt(f)+(f.lote?` · lote ${f.lote} acabando`:"");
+  if(listaAberta(f)) return f.vipFecha?`Lista VIP até ${f.vipFecha.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}`:`Lista VIP aberta`;
+  if(f.aviso) return f.aviso;
+  if(f.vendido&&+f.vendido>=60) return `${f.vendido}% vendido`;
+  if(f.lote) return `Lote ${f.lote}`;
+  return "";
+}
+function render(){
+  const todas=ativas();
+  const BEN={todas:()=>true,vip:listaAberta,desconto:f=>temDesconto(f)||cortesiaAberta(f),festival:ehFestival};
+  const nB=k=>todas.filter(f=>!f.esgotado).filter(BEN[k]).length;
+  if(benef!=="todas"&&!nB(benef)) benef="todas";
+  document.getElementById("filtros").innerHTML=[["todas","Todas"],["vip","Lista VIP"],["desconto","Descontos"],["festival","Festivais"]].filter(([k])=>k==="todas"||nB(k))
+    .map(([k,t])=>`<button class="filtro" aria-pressed="${benef===k}" data-benef="${k}">${t}</button>`).join("");
+  const lista=todas.filter(f=>benef==="todas"||(!f.esgotado&&BEN[benef](f)));
+  const datas=[...new Set(lista.map(f=>f.inicio))];
+  if(filtro!=="todas"&&!datas.includes(filtro)) filtro="todas";
+  document.getElementById("chips").innerHTML=`<button class="chip" aria-pressed="${filtro==="todas"}" data-chip="todas">Todas</button>`+
+    datas.map(s=>{const x=d(s);const top=s===iso(HOJE)?"hoje":DIA[x.getDay()];return `<button class="chip" aria-pressed="${filtro===s}" data-chip="${s}"><small>${top}</small>${curta(s)}</button>`}).join("");
+  const vis=lista.filter(f=>filtro==="todas"||f.inicio===filtro);
+  const opp=lista.filter(f=>!f.esgotado).map(f=>[f,motivo(f)]).filter(x=>x[1]);
+  document.getElementById("oportunidades").hidden=!opp.length;
+  document.getElementById("countOpp").textContent=`[${p2(opp.length)}]`;
+  // cada oportunidade tem o seu botão; o item some sozinho quando o prazo passa (virada, lista fechada ou festa acabou)
+  const acaoOpp=f=>cortesiaAberta(f)?bCort(f,"gold"):(listaAberta(f)&&!minhaLista(f.id)?bVip(f,"gold"):bComprar(f,"oportunidade","gold"));
+  document.getElementById("rail").innerHTML=opp.map(([f,m])=>`<article class="opp"><a class="th" href="#${f.id}" aria-label="${esc(f.nome)}, ver detalhes">${arte(f)}</a><div class="tx"><span class="tag">[${esc(m)}]</span><a href="#${f.id}"><b>${esc(f.nome)}</b></a><small>${esc(quandoSelo(f))}</small>${acaoOpp(f)}</div></article>`).join("");
+  document.getElementById("count").textContent=`[${p2(vis.length)} ${vis.length===1?"festa":"festas"}]`;document.getElementById("flutuaN").textContent=`[${p2(lista.length)}]`;
+  const g=document.getElementById("grid");g.classList.toggle("compacta",vista==="grade");
+  document.querySelectorAll("[data-vista]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.vista===vista));
+  renderGrandes();
+  g.innerHTML=vis.length?vis.map(vista==="grade"?cardG:card).join(""):`<p class="empty">Nenhuma festa na agenda por enquanto. Entre no canal para saber das próximas.</p>`;
+}
+
+// ---------- Grandes eventos: agrupa pela marca; cada dia é uma linha com o seu botão ----------
+// "Camarote Essepê · Grupo Especial · Thiaguinho e Péricles" -> tipo "Grupo Especial", atrações "Thiaguinho e Péricles"
+const partesDia=f=>{const p=f.nome.split(" · ");return p.length>2?{tipo:p[1],atr:p.slice(2).join(" · ")}:{tipo:"",atr:p.length>1?p[1]:f.nome}};
+function renderGrandes(){
+  const fs=FESTAS.filter(f=>f.grande&&f.inicio&&termina(f)>AGORA).sort((a,b)=>a.inicio.localeCompare(b.inicio));
+  const grupos=[];fs.forEach(f=>{const k=slug(f.marca||f.nome);let g=grupos.find(g=>g.k===k);if(!g)grupos.push(g={k,marca:f.marca||f.nome,rot:f.grande,dias:[]});g.dias.push(f)});
+  const sec=document.getElementById("grandes");sec.hidden=!grupos.length;if(!grupos.length)return;
+  document.getElementById("countGE").textContent=`[${p2(grupos.length)}]`;
+  document.getElementById("geGrid").innerHTML=grupos.map(g=>{const a=g.dias[0],z=g.dias[g.dias.length-1],n=g.dias.length;
+    return `<article class="ge" data-ge="${g.k}"><a class="ge-art" href="#${a.id}" aria-label="${esc(g.marca)}, ver detalhes"><img src="${esc(a.arte)}" alt="Arte de ${esc(g.marca)}" loading="lazy"><span class="faixa data">${esc(n>1?`${curta(a.inicio)} → ${curta(z.inicio)}`:curta(a.inicio))}</span></a>
+      <div class="ge-body"><span class="marca">[${esc(g.rot)}]</span><h3>${esc(g.marca)}</h3><span class="where">${n>1?`${n} datas`:esc(quandoSelo(a))} · ${esc(a.local)}</span>
+      <ul class="ge-dias">${g.dias.map((f,i)=>{const x=d(f.inicio);return `<li${i?"":` class="on"`} data-arte="${esc(f.arte)}"><a class="ge-q" href="#${f.id}"><b>${DIA[x.getDay()]} ${curta(f.inicio)}${f.hora?" · "+esc(f.hora):""}${partesDia(f).tipo?" · "+esc(partesDia(f).tipo):""}</b><span>${esc(partesDia(f).atr)}</span>${f.aviso?`<small>${esc(f.aviso)}</small>`:""}</a>${f.esgotado?`<span class="selo esg">Esgotado</span>`:`<a class="btn gold" data-comprar="${f.id}" data-onde="grandes" href="${esc(f.link)}" target="_blank" rel="noopener">Ingresso ${seta}</a>`}</li>`}).join("")}</ul></div></article>`}).join("");
+}
+// passar o mouse (ou o dedo) num dia troca a arte do card pela daquele dia
+document.addEventListener("mouseover",e=>{const li=e.target.closest&&e.target.closest(".ge-dias li");if(!li||li.classList.contains("on"))return;const card=li.closest(".ge");card.querySelectorAll(".ge-dias li").forEach(x=>x.classList.toggle("on",x===li));const im=card.querySelector(".ge-art img");if(li.dataset.arte&&im.getAttribute("src")!==li.dataset.arte)im.src=li.dataset.arte;card.querySelector(".ge-art").setAttribute("href",li.querySelector(".ge-q").getAttribute("href"))});
+
+function pagina(id){
+  const f=FESTAS.find(x=>x.id===id); const root=document.getElementById("pageRoot");
+  if(!f){root.innerHTML="";document.body.style.overflow="";return}
+  ev("ver_festa",{festa:f.nome});
+  const horario=f.fim?`Começa ${curta(f.inicio)}, termina ${curta(f.fim)}`:(f.hora?`Início às ${f.hora}${f.horaFim?", término às "+f.horaFim:""}`:"Horário a confirmar");
+  let sticky="";
+  if(f.esgotado) sticky=`<button class="btn ghost" disabled>Esgotado · lista de espera na ${esc(f.plataforma)}</button>`;
+  else{
+    sticky=acoes(f,"pagina");
+  }
+  root.innerHTML=`<div class="page" role="dialog" aria-modal="true" aria-label="${esc(f.nome)}"><div class="pad"><div class="inner">
+    <div class="bar-top"><a class="circle" href="#agenda" aria-label="Voltar para a agenda">← Agenda</a><button class="circle" data-share="${f.id}" aria-label="Compartilhar esta festa">Compartilhar ↗</button></div>
+    <div class="col-arte">${arte(f)}${faixas(f)}</div>
+    <div class="col-txt">
+    <div style="display:flex;flex-direction:column;gap:12px">${marcaTag(f)}<h3>${esc(f.nome)}</h3>${selosCard(f,false,true)}</div>
+    ${cupomBox(f)}
+    <p class="desc">${esc(f.desc)}</p>
+    ${listaAberta(f)?caixaBeneficios(f):""}
+    <div class="info"><span class="k">[Quando]</span><span class="t">${esc(quandoLongo(f))}</span><span class="s">${esc(horario)}</span></div>
+    <div class="info"><span class="k">[Onde]</span><span class="t">${esc(f.local)}</span><span class="s">${esc(f.end)}</span><div class="acts"><button class="pill" data-copy="${esc(f.end)}">Copiar endereço</button><a class="pill" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.end)}" target="_blank" rel="noopener">Abrir no mapa ↗</a></div>${/secret|revelad|a confirmar/i.test(f.local+" "+f.end)?"":RASCUNHO?`<a class="mapa mapa-rasc" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.end)}" target="_blank" rel="noopener"><span>Mapa</span><small>No rascunho o mapa não carrega (o visualizador bloqueia o Google Maps). No site publicado ele aparece aqui. Toque para abrir.</small></a>`:`<iframe class="mapa" title="Mapa: ${esc(f.local)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(f.end)}&z=15&output=embed"></iframe>`}</div>
+    ${f.estilos.length?`<div class="info"><span class="k">[Som]</span><span class="t">${f.estilos.map(esc).join(" · ")}</span></div>`:""}
+    </div>
+  </div></div></div>
+  <div class="sticky"><div class="in">${sticky}</div></div>`;
+  document.body.style.overflow="hidden"; root.querySelector(".page").scrollTop=0;
+}
+// caixa "Seus benefícios" da página da festa: só o que está na planilha, com o encerramento das inscrições separado
+function caixaBeneficios(f){
+  const b=[];
+  if(f.vipAte) b.push(`VIP até ${f.vipAte}`);
+  if(f.depoisVip) b.push(/ap[oó]s|depois/i.test(f.depoisVip)?f.depoisVip:`${f.depoisVip} após ${f.vipAte}`);
+  if(pctDesconto(f)) b.push(`Ingresso antecipado com ${pctDesconto(f)}% OFF`); else if(temDesconto(f)) b.push("Ingresso antecipado com desconto");
+  const fecha=f.vipFecha?`${p2(f.vipFecha.getDate())}/${p2(f.vipFecha.getMonth()+1)} · ${f.vipFechaHora?`${f.vipFecha.getHours()}h${f.vipFecha.getMinutes()?p2(f.vipFecha.getMinutes()):""}`:"Horário a confirmar"}`:"A confirmar";
+  return `<div class="beneficios"><span class="k">[${esc(listaNome(f))}]</span><h4>Seus benefícios</h4>
+    <ul>${b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="regras"><p>Entrada VIP sujeita à lotação da casa.</p><p>Na portaria, informe: ${esc(listaNome(f))}.</p><p>Para validar, siga @${esc(instaLista(f))} no Instagram.</p>${f.vipExtra&&!/^@?[a-z0-9._]+$/i.test(f.vipExtra.trim())?`<p>${esc(f.vipExtra)}</p>`:""}</div>
+    <span class="k">Encerramento das inscrições</span><b class="fecha">${esc(fecha)}</b></div>`;
+}
+function rota(){const h=location.hash.slice(1);if(FESTAS.some(f=>f.id===h))pagina(h);else{pagina("");}}
+window.addEventListener("hashchange",rota);
+
+function toast(m){document.querySelectorAll(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function copiar(txt,ok){try{navigator.clipboard.writeText(txt).then(ok,ok)}catch(_){ok()}}
+document.addEventListener("click",e=>{
+  if(e.target.hasAttribute&&e.target.hasAttribute("data-fundo")){fecharVip();return}
+  const t=e.target.closest("button,a"); if(!t) return;
+  if(t.dataset.cookies){try{localStorage.setItem("jonnes-cookies",t.dataset.cookies)}catch(_){} if(t.dataset.cookies==="sim")gtag("consent","update",{analytics_storage:"granted"}); t.closest(".cookies").remove(); return}
+  if(t.dataset.comprar){const f=FESTAS.find(x=>x.id===t.dataset.comprar);ev("comprar_ingresso",{festa:f.nome,plataforma:f.plataforma,onde:t.dataset.onde})}
+  if(t.dataset.canal!==undefined)ev("entrar_canal",{onde:t.dataset.canal||"?"});
+  if(t.dataset.vip)ev("abrir_lista_vip",{festa:(FESTAS.find(x=>x.id===t.dataset.vip)||{}).nome});
+  if(t.dataset.cupom)ev("copiar_cupom",{cupom:t.dataset.cupom});
+  if(t.dataset.share)ev("compartilhar",{festa:(FESTAS.find(x=>x.id===t.dataset.share)||{}).nome});
+  if(t.id==="contatoBtn")ev("contato_comercial",{});
+  if(t.id==="igLink"||t.id==="igLink2")ev("abrir_instagram",{perfil:t.textContent.trim()});
+  if(t.dataset.vista){vista=t.dataset.vista;try{localStorage.setItem("jonnes-vista",vista)}catch(_){}ev("mudar_vista",{vista});render();return}
+  if(t.dataset.benef){benef=t.dataset.benef;ev("filtrar_beneficio",{beneficio:benef});render();return}
+  if(t.dataset.cortesia)ev("retirar_cortesia",{festa:(FESTAS.find(x=>x.id===t.dataset.cortesia)||{}).nome});
+  if(t.dataset.chip){filtro=t.dataset.chip;ev("filtrar_data",{data:filtro});render();return}
+  if(t.dataset.vip){e.preventDefault();const f=FESTAS.find(x=>x.id===t.dataset.vip);if(!CONTA_ON&&f.vipLink){window.open(f.vipLink,"_blank","noopener");return}abrirVip(t.dataset.vip);return}
+  if(t.hasAttribute("data-close")){fecharVip();return}
+  if(t.hasAttribute("data-conta")){abrirConta();return}
+  if(t.dataset.contaAba){if(t.dataset.contaAba!=="codigo"){codigoPara="";demoCodigo=""}if(t.dataset.contaAba==="entrar")googleNovo=null;abrirConta(t.dataset.contaAba);return}
+  if(t.dataset.cadastrar){e.preventDefault();cadastrar(t.dataset.cadastrar);return}
+  if(t.hasAttribute("data-login")){e.preventDefault();entrar();return}
+  if(t.dataset.meus){abaEventos=t.dataset.meus;cancelando="";document.querySelectorAll("[data-meus]").forEach(b=>b.setAttribute("aria-pressed",b===t));pintarMeus();return}
+  if(t.dataset.cancelar){cancelando=t.dataset.cancelar;pintarMeus();return}
+  if(t.hasAttribute("data-cancelar-nao")){cancelando="";pintarMeus();return}
+  if(t.dataset.cancelarSim){cancelarInscricao(t.dataset.cancelarSim);return}
+  if(t.hasAttribute("data-codigo-pedir")){e.preventDefault();pedirCodigo();return}
+  if(t.hasAttribute("data-codigo-entrar")){e.preventDefault();entrarCodigo();return}
+  if(t.hasAttribute("data-codigo-reenviar")){codigoPara="";demoCodigo="";abrirConta("codigo");return}
+  if(t.hasAttribute("data-salvar-senha")){e.preventDefault();salvarSenha();return}
+  if(t.hasAttribute("data-google-rascunho")){toast("No rascunho o Google ainda não está ligado. No site real, este botão abre o login do Google.");return}
+  if(t.dataset.verSenha){const i=document.getElementById(t.dataset.verSenha);const v=i.type==="password";i.type=v?"text":"password";t.textContent=v?"Ocultar":"Ver";t.setAttribute("aria-label",v?"Ocultar senha":"Mostrar senha");return}
+  if(t.hasAttribute("data-privacidade")){e.preventDefault();abrirPrivacidade();return}
+  if(t.hasAttribute("data-fecha-priv")){document.getElementById("privRoot").innerHTML="";return}
+  if(t.hasAttribute("data-sair")){sair();return}
+  if(t.hasAttribute("data-enviar")){enviarNomes(t.dataset.enviar);return}
+  if(t.dataset.cupom){copiar(t.dataset.cupom,()=>toast(`Cupom ${t.dataset.cupom} copiado`));return}
+  if(t.dataset.copy){copiar(t.dataset.copy,()=>toast("Endereço copiado"));return}
+  if(t.dataset.share){const f=FESTAS.find(x=>x.id===t.dataset.share);const dados={title:f.nome,text:`${f.nome} · ${quandoSelo(f)} · ${f.local}`,url:location.href};
+    const cai=()=>copiar(location.href,()=>toast("Link da festa copiado para mandar no WhatsApp"));
+    try{navigator.share?navigator.share(dados).catch(cai):cai()}catch(_){cai()} return}
+});
+
+// ---------- Site publicado: festas lidas ao vivo da planilha "Site - Festas" (dados.js é só cópia de reserva) ----------
+const PLANILHA="1JVHsvlKl9VrYhiRwuzt8B_21SmFlOmJJl0F4Cv-JveA";
+function csv(t){const L=[];let l=[],c="",q=false;for(let i=0;i<t.length;i++){const x=t[i];
+  if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}
+  else if(x==='"')q=true;else if(x===","){l.push(c);c=""}else if(x==="\n"){l.push(c);L.push(l);l=[];c=""}else if(x!=="\r")c+=x}
+  if(c||l.length){l.push(c);L.push(l)} return L}
+const valida=L=>Array.isArray(L)&&L.length>1&&L[0].some(h=>slug(String(h))==="festa")&&L[0].some(h=>slug(String(h)).startsWith("data-inicio"));
+function usar(L){LINHAS=L;FESTAS=festasDaPlanilha(L);if(!document.getElementById("sheetRoot").innerHTML){render();rota()}}
+async function carregar(){
+  let guardada=null;try{guardada=JSON.parse(localStorage.getItem("jonnes-festas")||"null")}catch(_){}
+  if(valida(guardada))usar(guardada);
+  const guardar=L=>{try{localStorage.setItem("jonnes-festas",JSON.stringify(L))}catch(_){}};
+  if(VIP_ENDPOINT){try{const r=await fetch(VIP_ENDPOINT,{cache:"no-store"});const j=await r.json();if(j.ok&&valida(j.linhas)){guardar(j.linhas);usar(j.linhas);return}}catch(_){}}
+  for(const u of [`https://docs.google.com/spreadsheets/d/${PLANILHA}/export?format=csv`,`https://docs.google.com/spreadsheets/d/${PLANILHA}/gviz/tq?tqx=out:csv&headers=1`]){
+    try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;const L=csv(await r.text());if(!valida(L))continue;guardar(L);usar(L);return}catch(_){}
+  }
+}
+
+// ---------- Conta (cadastro e login) + Lista VIP ----------
+// Política de senha: 8+ caracteres, letra e número, sem senhas óbvias nem os próprios dados
+const SENHAS_COMUNS=["12345678","123456789","1234567890","senha123","senha1234","password1","qwerty123","abc12345","11111111","00000000","12341234","mudar123","brasil123","festa123","jonnes123"];
+const REGRAS_SENHA=[
+  ["Pelo menos 8 caracteres",x=>x.length>=8],
+  ["Letras e números",x=>/[a-zA-ZÀ-ú]/.test(x)&&/\d/.test(x)],
+  ["Nada óbvio (como 12345678 ou seu WhatsApp)",(x,d)=>{const l=x.toLowerCase();if(!x||SENHAS_COMUNS.includes(l)||/^(.)\1+$/.test(x))return false;d=d||{};const wa=(d.wa??document.getElementById("vWa")?.value??"").replace(/\D/g,"");const nome=((d.nome??document.getElementById("vNome")?.value)||"").split(" ")[0].toLowerCase();return !(wa.length>=8&&l.includes(wa.slice(-8)))&&!(nome.length>=4&&l.includes(nome))}]];
+// Texto sobre os dados (aparece no cadastro). Versão da política guardada junto com o aceite de cada pessoa.
+const TEXTO_DADOS="Seus dados são utilizados para gerenciar seu cadastro, suas inscrições e os benefícios disponíveis. As informações necessárias poderão ser compartilhadas com a organização dos eventos em que você se inscrever.";
+const POLITICA_VERSAO="2026-12-02";
+// Login com Google: ID do cliente OAuth criado no Google Cloud (vazio = botão do Google não aparece no site real)
+const GOOGLE_CLIENT_ID="";
+const CONTATO_DADOS="5519993585258";   // canal para pedidos sobre dados pessoais (LGPD). Confirmar com o Jonnes.
+// Política de Privacidade (LGPD). Modelo inicial: revisar antes de publicar.
+const POLITICA_HTML=`<div class="politica">
+  ${RASCUNHO?`<p class="rasc">Modelo inicial, para o Jonnes revisar (de preferência com um advogado) antes de o site ir ao ar.</p>`:""}
+  <p>Versão de ${POLITICA_VERSAO.split("-").reverse().join("/")}. Esta política explica como os dados pessoais são tratados no site João Siqueira Convida, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+  <h4>Quem é o responsável</h4>
+  <p>João Siqueira (Jonnes), relações públicas de eventos em São Paulo. Pedidos sobre seus dados: WhatsApp <a href="https://wa.me/${CONTATO_DADOS}" target="_blank" rel="noopener">(19) 99358-5258</a>.</p>
+  <h4>Quais dados coletamos</h4>
+  <ul><li>No cadastro: nome e sobrenome, WhatsApp, Instagram, data de nascimento, e-mail e, se você quiser, os tipos de festa de que gosta.</li>
+  <li>Nas inscrições: as festas em que você se inscreve e os nomes que você coloca na lista.</li>
+  <li>Na navegação: estatísticas de uso (Google Analytics), somente se você aceitar os cookies.</li></ul>
+  <h4>Para que usamos</h4>
+  <ul><li>Criar e manter sua conta e o seu acesso.</li><li>Inscrever você e seus convidados nas listas e oferecer os benefícios de cada evento.</li>
+  <li>Confirmar a idade mínima exigida pelos eventos.</li><li>Enviar a agenda de festas, somente se você marcar essa opção.</li><li>Entender o uso do site e melhorá-lo.</li></ul>
+  <h4>Bases legais</h4>
+  <p>Execução do cadastro e das inscrições que você pede; consentimento para a agenda e os cookies de estatística (você pode retirar quando quiser); e legítimo interesse para segurança e prevenção de fraudes.</p>
+  <h4>Com quem compartilhamos</h4>
+  <p>As informações necessárias, como o nome na lista, podem ser compartilhadas com a organização e a portaria dos eventos em que você se inscrever. Usamos serviços de terceiros para operar o site (Google, para armazenamento e estatísticas, e WhatsApp, para comunicação). Seus dados não são vendidos.</p>
+  <h4>Convidados</h4>
+  <p>Ao colocar o nome de outras pessoas na lista, você confirma que elas concordam com isso.</p>
+  <h4>Por quanto tempo</h4>
+  <p>Enquanto sua conta existir. Se você pedir a exclusão, os dados são apagados, exceto o que a lei exigir que seja guardado.</p>
+  <h4>Segurança</h4>
+  <p>A senha não é guardada como texto: fica armazenada de forma cifrada. O acesso aos dados é restrito.</p>
+  <h4>Seus direitos</h4>
+  <p>Você pode pedir a confirmação e uma cópia dos seus dados, corrigir, apagar, transferir, retirar consentimentos e saber com quem eles foram compartilhados. Basta chamar no WhatsApp acima ou usar "Pedir cópia ou exclusão dos meus dados" em Minha conta.</p>
+  <h4>Idade</h4>
+  <p>O cadastro é para maiores de 18 anos.</p>
+  <h4>Mudanças</h4>
+  <p>Se esta política mudar, a nova versão aparece aqui com a data atualizada.</p>
+</div>`;
+// Rascunho: a conta fica só neste celular. No site real ela vai para o sistema (planilha/Apps Script ou login Google).
+const ls={get(k){try{return localStorage.getItem(k)}catch(_){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){} mem[k]=v},del(k){try{localStorage.removeItem(k)}catch(_){} delete mem[k]}};
+const mem={};
+const CHAVE_SESSAO="jonnes-sessao";            // {token, conta} da pessoa logada neste aparelho
+const lerSessao=()=>{try{return JSON.parse(ls.get(CHAVE_SESSAO)||"null")}catch(_){return null}};
+const logado=()=>lerSessao()?.conta||null;
+const gravarSessao=j=>ls.set(CHAVE_SESSAO,JSON.stringify({token:j.token,conta:j.conta}));
+async function hash(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("jonnes:"+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(_){return "x"+[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7)}}
+// Servidor: no site real, o Apps Script da planilha. No rascunho, uma imitação que guarda tudo neste celular.
+async function api(acao,dados){
+  if(VIP_ENDPOINT){
+    const r=await fetch(VIP_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({acao,token:lerSessao()?.token,...dados})});
+    return r.json();
+  }
+  const contas=(()=>{try{return JSON.parse(ls.get("jonnes-contas-rascunho")||"[]")}catch(_){return[]}})();
+  const salvar=()=>ls.set("jonnes-contas-rascunho",JSON.stringify(contas));
+  const pub=c=>({nome:c.nome,ig:c.ig,wa:c.wa,email:c.email,nascimento:c.nascimento,estilos:[].concat(c.estilos||[]).join(", "),agenda:c.agenda,agendaEmail:c.agendaEmail,temSenha:!!c.senha});
+  if(acao==="pedirCodigo"){const c=contas.find(c=>c.email===dados.email);if(!c)return {ok:true};const k=String(Math.floor(100000+Math.random()*900000));mem.codigo={email:c.email,k,ate:Date.now()+6e5,t:0};return {ok:true,demo:k}}
+  if(acao==="entrarCodigo"){const m=mem.codigo;if(!m||m.email!==dados.email||Date.now()>m.ate||++m.t>5)return {ok:false,erro:"Código vencido. Peça um novo."};if(m.k!==dados.codigo)return {ok:false,erro:"Código não confere."};delete mem.codigo;const c=contas.find(c=>c.email===dados.email);return {ok:true,token:"local-"+c.wa,conta:pub(c)}}
+  if(acao==="cadastrar"){
+    if(contas.some(c=>c.wa===dados.wa)) return {ok:false,erro:"Esse WhatsApp já tem conta. Use \"Já tenho conta\"."};
+    if(contas.some(c=>c.email===dados.email)) return {ok:false,erro:"Esse e-mail já tem conta. Use \"Já tenho conta\"."};
+    const c={...dados,senha:dados.senha?await hash(dados.senha):""};contas.push(c);salvar();return {ok:true,token:"local-"+c.wa,conta:pub(c)}}
+  if(acao==="entrar"){
+    const l=dados.login, c=contas.find(c=>c.wa===l.replace(/\D/g,"")||(c.email&&c.email===l));
+    if(!c||!c.senha||c.senha!==await hash(dados.senha)) return {ok:false,erro:"WhatsApp/e-mail ou senha não conferem."};
+    return {ok:true,token:"local-"+c.wa,conta:pub(c)}}
+  const eu=contas.find(c=>"local-"+c.wa===lerSessao()?.token);
+  if(!eu) return {ok:false,erro:"sessao"};
+  if(acao==="novaSenha"){eu.senha=await hash(dados.senha);salvar();return {ok:true,token:"local-"+eu.wa,conta:pub(eu)}}
+  if(acao==="editar"){Object.assign(eu,dados);salvar();return {ok:true,token:"local-"+eu.wa,conta:pub(eu)}}
+  if(acao==="lista") return {ok:true,novos:dados.nomes.length};
+  if(acao==="cancelar") return {ok:true};
+  return {ok:false,erro:"?"};
+}
+async function chamar(botao,acao,dados){
+  const txt=botao.textContent;botao.disabled=true;botao.textContent="Aguarde…";
+  try{const j=await api(acao,dados);
+    if(!j.ok&&j.erro==="sessao"){ls.del(CHAVE_SESSAO);pintarConta();erro("Sua sessão expirou. Entre de novo.");return null}
+    if(!j.ok){erro(j.erro||"Não deu certo. Tente de novo.");return null}
+    return j}
+  catch(_){erro("Não consegui falar com o servidor. Confira a internet e tente de novo.");return null}
+  finally{botao.disabled=false;botao.textContent=txt}
+}
+const CHAVE_LISTAS="jonnes-minhas-listas";   // listas VIP que a pessoa mandou deste aparelho
+const lerListas=()=>{try{return JSON.parse(ls.get(CHAVE_LISTAS)||"[]")}catch(_){return[]}};
+const minhaLista=id=>{const c=logado();return !!c&&lerListas().some(x=>x.id===id&&x.wa===c.wa&&!x.cancelada)};
+function guardarLista(f,nomes){const c=logado();if(!c)return;const L=lerListas();const x=L.find(x=>x.id===f.id&&x.wa===c.wa);
+  if(x&&!x.cancelada)x.nomes=[...new Set(x.nomes.concat(nomes))];else{if(x)L.splice(L.indexOf(x),1);L.push({id:f.id,wa:c.wa,nome:f.nome,data:f.inicio,nomes})}ls.set(CHAVE_LISTAS,JSON.stringify(L))}
+// ---------- Minha conta > Meus eventos (próximos e histórico, com cancelamento) ----------
+let abaEventos="proximos", cancelando="";
+const festaDe=x=>FESTAS.find(f=>f.id===x.id)||FESTAS.find(f=>f.inicio===x.data&&f.nome.toLowerCase()===String(x.nome).toLowerCase());
+const passouX=x=>{const f=festaDe(x);return f?termina(f)<AGORA:x.data<iso(HOJE)};
+const podeCancelar=x=>{const f=festaDe(x);return !!f&&!(f.vipFecha&&AGORA>f.vipFecha)};
+function cardEvento(x){
+  const f=festaDe(x), passou=passouX(x);
+  const status=x.cancelada?["Inscrição cancelada","off"]:(passou?["Evento realizado","off"]:["Inscrição confirmada ✓",""]);
+  const quando=f?`${esc(quandoSelo(f))}${f.hora&&!f.fim?"":""} · ${esc(f.local)}`:esc(curta(x.data));
+  let fim="";
+  if(!x.cancelada&&!passou){
+    if(cancelando===x.id) fim=`<div class="cancela"><p>Cancelar a inscrição de ${x.nomes.length>1?`${x.nomes.length} nomes`:"1 nome"} nessa festa? Os nomes saem da lista.</p><div class="acts2"><button class="btn gold" data-cancelar-sim="${x.id}">Sim, cancelar</button><button class="btn ghost" data-cancelar-nao>Manter</button></div><p class="err" id="vErr" hidden></p></div>`;
+    else fim=podeCancelar(x)?`<button class="linkish cancelar" data-cancelar="${x.id}">Cancelar minha inscrição</button>`
+      :`<p class="note">As inscrições dessa festa já fecharam. Para cancelar, <a class="linkish" target="_blank" rel="noopener" href="https://wa.me/${CONTATO_DADOS}?text=${encodeURIComponent(`Olá! Não vou mais na ${x.nome} (${curta(x.data)}). Podem tirar meu nome da lista.`)}">avise o Jonnes no WhatsApp</a>.</p>`;
+  }
+  return `<article class="evento${x.cancelada||passou?" off":""}"><span class="st ${status[1]}">${status[0]}</span><b class="nm">${esc(x.nome)}</b><small>${quando}</small>
+    ${f&&f.vipAte&&!x.cancelada?`<span class="rg">VIP até ${esc(f.vipAte)} · Sujeito à lotação</span>`:""}
+    <span class="nomes">Na lista: ${x.nomes.map(esc).join(", ")}</span>
+    ${f?`<a class="btn line" href="#${f.id}" data-close>Ver informações</a>`:""}${fim}</article>`;
+}
+function meusEventosHtml(c){
+  const L=lerListas().filter(x=>x.wa===c.wa), prox=L.filter(x=>!x.cancelada&&!passouX(x)).sort((a,b)=>a.data.localeCompare(b.data)), hist=L.filter(x=>x.cancelada||passouX(x)).sort((a,b)=>b.data.localeCompare(a.data));
+  const V=abaEventos==="proximos"?prox:hist;
+  if(!V.length) return abaEventos==="proximos"?`<p class="note">Você ainda não está em nenhuma lista. Escolha uma festa na agenda e toque em "Entrar na lista VIP".</p><a class="btn gold" href="#agenda" data-close>Ver agenda</a>`:`<p class="note">Seus eventos passados e inscrições canceladas aparecem aqui.</p>`;
+  return V.map(cardEvento).join("");
+}
+const pintarMeus=()=>{const box=document.getElementById("meusEventos"),c=logado();if(box&&c)box.innerHTML=meusEventosHtml(c)};
+// no site real, busca as inscrições na planilha (vale em qualquer aparelho); no rascunho usa só o que foi enviado deste aparelho
+async function atualizarMeus(c){
+  if(!VIP_ENDPOINT) return;
+  try{const j=await api("minhas",{}); if(!j.ok||!j.listas) return;
+    const outras=lerListas().filter(x=>x.wa!==c.wa);
+    const minhas=j.listas.map(x=>{const f=FESTAS.find(f=>f.inicio===x.data&&f.nome.toLowerCase()===x.festa.toLowerCase());return {id:f?f.id:x.festa+"-"+x.data,wa:c.wa,nome:x.festa,data:x.data,nomes:x.nomes,cancelada:!!x.cancelada}});
+    ls.set(CHAVE_LISTAS,JSON.stringify(outras.concat(minhas)));pintarMeus();render()}catch(_){}
+}
+async function cancelarInscricao(id){
+  const c=logado(), L=lerListas(), x=L.find(x=>x.id===id&&x.wa===c.wa); if(!x) return;
+  const j=await chamar(document.querySelector(`[data-cancelar-sim="${id}"]`),"cancelar",{festa:x.nome,data:x.data}); if(!j) return;
+  x.cancelada=true; ls.set(CHAVE_LISTAS,JSON.stringify(L)); cancelando=""; pintarMeus(); render(); ev("cancelar_inscricao",{festa:x.nome}); toast("Inscrição cancelada");
+}
+let depoisDoLogin=null;   // festa da Lista VIP que a pessoa tentou abrir antes de entrar
+function pintarConta(){const c=logado(),b=document.getElementById("contaBtn");
+  b.hidden=!CONTA_ON;
+  b.classList.toggle("logado",!!c);
+  b.innerHTML=c?`<span class="av" aria-hidden="true">${esc(c.nome.charAt(0).toUpperCase())}</span>${esc(c.nome.split(" ")[0])}`:"Entrar";
+  b.setAttribute("aria-label",c?"Minha conta":"Entrar ou criar conta")}
+// formulários da conta: Enter envia, e o navegador/gerenciador de senhas entende que é login/cadastro
+document.addEventListener("submit",e=>{e.preventDefault();const b=e.target.querySelector("[type=submit]");if(b)b.click()});
+document.addEventListener("input",e=>{if(!["vSenha","vWa","vNome"].includes(e.target.id))return;const x=document.getElementById("vSenha");if(!x)return;
+  REGRAS_SENHA.forEach((r,i)=>{const li=document.querySelector(`[data-regra="${i}"]`);if(li)li.classList.toggle("ok",!!r[1](x.value))})});
+function abrirPrivacidade(){
+  document.getElementById("privRoot").innerHTML=`<div class="sheet-bg priv"><div class="sheet" role="dialog" aria-modal="true" aria-label="Política de Privacidade">
+    <div class="line"><span>Política de Privacidade</span><button class="linkish" data-fecha-priv>Fechar</button></div>${POLITICA_HTML}
+    <button class="btn ghost" data-fecha-priv>Fechar</button></div></div>`}
+function fecharVip(){document.getElementById("sheetRoot").innerHTML=""}
+function abrirSheet(html,rotulo){document.getElementById("sheetRoot").innerHTML=`<div class="sheet-bg" data-fundo><div class="sheet" role="dialog" aria-modal="true" aria-label="${rotulo}">${html}</div></div>`;
+  const f=document.querySelector(".sheet input");if(f&&matchMedia("(pointer:fine)").matches)f.focus()}
+function abrirConta(aba,aviso){
+  const c=logado();
+  if(c&&!aba){
+    abrirSheet(`<div class="line"><span>Minha conta</span><button class="linkish" data-close>Fechar</button></div>
+      <h3 class="meus-t">Meus eventos.</h3>
+      <div class="filtros meus-abas" role="tablist"><button class="filtro" role="tab" aria-pressed="${abaEventos==="proximos"}" data-meus="proximos">Próximos</button><button class="filtro" role="tab" aria-pressed="${abaEventos==="historico"}" data-meus="historico">Histórico</button></div>
+      <div id="meusEventos">${meusEventosHtml(c)}</div>
+      <div class="line" style="margin-top:8px"><span>Meus dados</span></div>
+      <div class="perfil"><b>${esc(c.nome)}</b><span>${esc(c.ig)}</span><span>${esc(fmtWa(c.wa))}</span>${c.email?`<span>${esc(c.email)}</span>`:""}${c.nascimento?`<span>Nascimento: ${esc(c.nascimento)}</span>`:""}${c.estilos?`<span>Curte: ${esc([].concat(c.estilos).join(", "))}</span>`:""}</div>
+      <button class="btn ghost" data-conta-aba="editar">Editar meus dados</button>
+      <button class="btn ghost" data-conta-aba="senha">${c.temSenha?"Trocar senha":"Criar uma senha"}</button>
+      <a class="linkish" style="align-self:center" target="_blank" rel="noopener" href="https://wa.me/${CONTATO_DADOS}?text=${encodeURIComponent("Olá! Quero fazer um pedido sobre os meus dados pessoais (cópia, correção ou exclusão). Meu WhatsApp cadastrado é "+fmtWa(c.wa)+".")}">Pedir cópia ou exclusão dos meus dados</a>
+      <button class="linkish" data-sair style="align-self:center">Sair da conta</button>`,"Minha conta");
+    atualizarMeus(c);return}
+  aba=aba||(ls.get("jonnes-ja-teve-conta")?"entrar":"criar");
+  const p=aba==="editar"?c:null;
+  const topo=`<div class="line"><span>${aba==="editar"?"Editar meus dados":(aba==="senha"?"Senha da conta":"Sua conta no João Siqueira convida")}</span><button class="linkish" data-close>Fechar</button></div>
+    ${aviso?`<div class="rules" style="background:var(--surface-2);border-radius:12px;padding:12px;font-size:13.5px">${aviso}</div>`:""}
+    ${aba==="editar"||aba==="senha"?"":`<div class="tabs" role="tablist"><button role="tab" aria-selected="${aba==="criar"}" data-conta-aba="criar">Criar conta</button><button role="tab" aria-selected="${aba!=="criar"}" data-conta-aba="entrar">Já tenho conta</button></div>`}`;
+  let corpo="";
+  if(aba==="entrar"){
+    corpo=`${botaoGoogle()}
+      <button class="btn ghost" data-conta-aba="codigo">Receber código no e-mail</button>
+      <p class="ou-sep"><span>ou entre com senha</span></p>
+      <form class="form-conta" novalidate autocomplete="on">
+      <label for="cLogin">E-mail ou WhatsApp<input id="cLogin" name="username" type="text" required autocomplete="username" autocapitalize="none"></label>
+      <label for="cSenha">Senha<span class="campo-senha"><input id="cSenha" name="password" type="password" required autocomplete="current-password"><button type="button" class="ver-senha" data-ver-senha="cSenha" aria-label="Mostrar senha">Ver</button></span></label>
+      <p class="err" id="vErr" hidden></p>
+      <button class="btn gold" type="submit" data-login>Entrar</button>
+      <p class="note">Você continua conectado neste aparelho até tocar em "Sair da conta".</p>
+      <button type="button" class="linkish" data-conta-aba="codigo" style="align-self:center">Esqueci minha senha</button>
+      </form>`;
+  } else if(aba==="codigo"){
+    const enviado=codigoPara;
+    corpo=`<form class="form-conta" novalidate>
+      <p class="note">${enviado?"Se houver uma conta com esse e-mail, o código de 6 números chega em instantes. Confira também o spam. Ele vale por 10 minutos.":"Receba um código de 6 números no e-mail da sua conta para entrar, mesmo sem senha."}</p>
+      <label for="kEmail">E-mail da conta<input id="kEmail" name="email" type="email" required autocomplete="email" autocapitalize="none" value="${esc(enviado||"")}" ${enviado?"readonly":""}></label>
+      ${enviado?`<label for="kCod">Código recebido<input id="kCod" name="one-time-code" type="text" required inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000"></label>
+      ${demoCodigo?`<p class="rasc-demo">Rascunho: no site real o código chega no e-mail. Para testar, use <b>${demoCodigo}</b>.</p>`:""}
+      <p class="err" id="vErr" hidden></p>
+      <button class="btn gold" type="submit" data-codigo-entrar>Entrar</button>
+      <button type="button" class="linkish" data-codigo-reenviar style="align-self:center">Reenviar ou trocar o e-mail</button>`
+      :`<p class="err" id="vErr" hidden></p><button class="btn gold" type="submit" data-codigo-pedir>Enviar código</button>`}
+      </form>
+      <button class="linkish" data-conta-aba="entrar" style="align-self:center">Voltar</button>`;
+  } else if(aba==="senha"){
+    corpo=`<form class="form-conta" novalidate autocomplete="on">
+      <input type="email" name="username" autocomplete="username" value="${esc(c?.email||"")}" hidden>
+      <label for="vSenha">Nova senha<span class="campo-senha"><input id="vSenha" name="new-password" type="password" required autocomplete="new-password"><button type="button" class="ver-senha" data-ver-senha="vSenha" aria-label="Mostrar senha">Ver</button></span></label>
+      <ul class="regras-senha" id="regrasSenha">${REGRAS_SENHA.map((r,i)=>`<li data-regra="${i}">${r[0]}</li>`).join("")}</ul>
+      <p class="err" id="vErr" hidden></p>
+      <button class="btn gold" type="submit" data-salvar-senha>Salvar senha</button>
+      </form>
+      <button class="linkish" data-conta style="align-self:center">Voltar</button>`;
+  } else {
+    const g=aba==="criar"?googleNovo:null;
+    corpo=`${aba==="criar"?(g?`<p class="note">Conectado com o Google como <b style="color:var(--fg)">${esc(g.email)}</b>. Complete os dados abaixo.</p>`:`${botaoGoogle()}<p class="ou-sep"><span>ou preencha</span></p>`):""}
+      <form class="form-conta" novalidate autocomplete="on">
+      <label for="vNome">Nome e sobrenome<input id="vNome" name="name" type="text" required autocomplete="name" value="${esc(p?.nome||g?.nome||"")}"></label>
+      <label for="vWa">WhatsApp<input id="vWa" name="tel" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="${esc(p?fmtWa(p.wa):"")}"></label>
+      <label for="vIg">Instagram<input id="vIg" name="instagram" type="text" required placeholder="@seuinsta" autocapitalize="none" autocomplete="off" value="${esc(p?.ig||"")}"></label>
+      <label for="vNasc">Data de nascimento<input id="vNasc" name="bday" type="text" required inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="bday" value="${esc(p?.nascimento||"")}"></label>
+      <label for="vEm">E-mail<input id="vEm" name="email" type="email" required autocomplete="${aba==="editar"?"email":"username"}" autocapitalize="none" value="${esc(p?.email||g?.email||"")}" ${g?"readonly":""}></label>
+      <fieldset class="estilos"><legend>Que tipo de festa você curte? <i class="opc">(opcional)</i></legend>${ESTILOS.map(x=>`<label><input type="checkbox" name="vEst" value="${x}" ${(p?.estilos||"").split(", ").includes(x)?"checked":""}><span>${x}</span></label>`).join("")}</fieldset>
+      ${aba==="editar"||g?"":`<label for="vSenha"><span>Crie uma senha <i class="opc">(opcional)</i></span><span class="campo-senha"><input id="vSenha" name="new-password" type="password" required autocomplete="new-password" aria-describedby="regrasSenha"><button type="button" class="ver-senha" data-ver-senha="vSenha" aria-label="Mostrar senha">Ver</button></span></label>
+      <ul class="regras-senha" id="regrasSenha">${REGRAS_SENHA.map((r,i)=>`<li data-regra="${i}">${r[0]}</li>`).join("")}</ul>
+      <p class="note">Sem senha, você entra com o Google ou com um código enviado para o seu e-mail.</p>`}
+      <label class="check" for="vAg"><input id="vAg" type="checkbox" ${p?.agenda?"checked":""}><span>Quero receber a agenda semanal de festas do Jonnes no WhatsApp</span></label>
+      <label class="check" for="vAgE"><input id="vAgE" type="checkbox" ${p?.agendaEmail?"checked":""}><span>Também quero receber por e-mail</span></label>
+      <p class="err" id="vErr" hidden></p>
+      ${aba==="editar"?"":`<label class="check" for="vPriv"><input id="vPriv" type="checkbox" required><span>Li e aceito a <button type="button" class="linkish" data-privacidade>Política de Privacidade</button>.</span></label>`}
+      <button class="btn gold" type="submit" data-cadastrar="${aba}">${aba==="editar"?"Salvar":"Criar minha conta"}</button>
+      <p class="note">${TEXTO_DADOS} <button type="button" class="linkish" data-privacidade>Consulte nossa Política de Privacidade.</button></p>
+      </form>`;
+  }
+  abrirSheet(topo+corpo,"Conta");
+  montarGoogle();
+}
+const fmtWa=w=>{w=String(w||"");return w.length>=10?`(${w.slice(0,2)}) ${w.slice(2,-4)}-${w.slice(-4)}`:w};
+async function cadastrar(aba){
+  const nome=document.getElementById("vNome").value.trim().replace(/\s+/g," "); let ig=document.getElementById("vIg").value.trim().replace(/\s/g,"");
+  const wa=document.getElementById("vWa").value.replace(/\D/g,""); const email=document.getElementById("vEm").value.trim().toLowerCase();
+  if(nome.split(" ").length<2) return erro("Escreva nome e sobrenome.");
+  if(ig.replace("@","").length<2) return erro("Escreva seu Instagram.");
+  if(wa.length<10||wa.length>13) return erro("Confira o WhatsApp, com DDD.");
+  const nasc=document.getElementById("vNasc").value.trim(), nm=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(nasc);
+  if(!nm||+nm[1]>31||+nm[2]>12||+nm[3]<1900) return erro("Escreva a data de nascimento assim: 25/03/1998.");
+  const nd=new Date(+nm[3],+nm[2]-1,+nm[1]), hj=new Date(), idade=hj.getFullYear()-nd.getFullYear()-(hj<new Date(hj.getFullYear(),nd.getMonth(),nd.getDate())?1:0);
+  if(idade<18) return erro("As festas são para maiores de 18 anos.");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return erro("Confira o e-mail.");
+  if(!ig.startsWith("@")) ig="@"+ig;
+  const dados={nome,ig,wa,email,nascimento:nasc,estilos:[...document.querySelectorAll("[name=vEst]:checked")].map(x=>x.value),agenda:document.getElementById("vAg").checked,agendaEmail:document.getElementById("vAgE").checked,origem:ls.get("jonnes-origem")||"direto"};
+  if(aba!=="editar"){dados.senha=document.getElementById("vSenha")?.value||"";
+    const falta=dados.senha&&REGRAS_SENHA.find(r=>!r[1](dados.senha,dados)); if(falta) return erro("Senha: "+falta[0][0].toLowerCase()+falta[0].slice(1)+".");
+    if(googleNovo) dados.google=googleNovo.credencial;
+    if(!document.getElementById("vPriv").checked) return erro("Para criar a conta, confirme que leu a Política de Privacidade.");
+    // registro do aceite (LGPD): versão da política e data; a agenda é um consentimento separado e opcional
+    dados.consentimento={politica:POLITICA_VERSAO,aceitaEm:new Date().toISOString(),agendaWhatsApp:dados.agenda,agendaEmail:dados.agendaEmail};}
+  const j=await chamar(document.querySelector("[data-cadastrar]"),aba==="editar"?"editar":"cadastrar",dados); if(!j) return;
+  googleNovo=null; gravarSessao(j); ls.set("jonnes-ja-teve-conta","1"); pintarConta(); if(aba!=="editar")ev("sign_up",{method:dados.google?"google":(dados.senha?"senha":"codigo")}); seguir(aba==="editar"?"Dados salvos":"Conta criada!");
+}
+async function entrar(){
+  const login=document.getElementById("cLogin").value.trim().toLowerCase(), senha=document.getElementById("cSenha").value;
+  if(!login||!senha) return erro("Preencha o WhatsApp (ou e-mail) e a senha.");
+  const j=await chamar(document.querySelector("[data-login]"),"entrar",{login,senha}); if(!j) return;
+  gravarSessao(j); ls.set("jonnes-ja-teve-conta","1"); pintarConta(); ev("login",{method:"site"}); seguir(`Oi, ${j.conta.nome.split(" ")[0]}!`);
+}
+// ---------- entrar com código no e-mail ou com Google ----------
+let codigoPara="", demoCodigo="", googleNovo=null;
+async function pedirCodigo(){
+  const email=document.getElementById("kEmail").value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return erro("Confira o e-mail.");
+  const j=await chamar(document.querySelector("[data-codigo-pedir]"),"pedirCodigo",{email}); if(!j) return;
+  codigoPara=email; demoCodigo=j.demo||""; abrirConta("codigo"); toast("Se houver conta com esse e-mail, o código chega em instantes");
+}
+async function entrarCodigo(){
+  const codigo=document.getElementById("kCod").value.replace(/\D/g,"");
+  if(codigo.length!==6) return erro("O código tem 6 números.");
+  const j=await chamar(document.querySelector("[data-codigo-entrar]"),"entrarCodigo",{email:codigoPara,codigo}); if(!j) return;
+  codigoPara="";demoCodigo=""; gravarSessao(j); ls.set("jonnes-ja-teve-conta","1"); pintarConta(); ev("login",{method:"codigo"}); seguir(`Oi, ${j.conta.nome.split(" ")[0]}!`);
+}
+async function salvarSenha(){
+  const senha=document.getElementById("vSenha").value, c=logado();
+  const falta=REGRAS_SENHA.find(r=>!r[1](senha,c)); if(falta) return erro("Senha: "+falta[0][0].toLowerCase()+falta[0].slice(1)+".");
+  const j=await chamar(document.querySelector("[data-salvar-senha]"),"novaSenha",{senha}); if(!j) return;
+  gravarSessao(j); abrirConta(); toast("Senha salva");
+}
+// botão do Google: no site real usa o botão oficial (Google Identity Services); no rascunho só mostra como fica
+const botaoGoogle=()=>GOOGLE_CLIENT_ID||RASCUNHO?`<div class="g-btn" id="gBtn">${GOOGLE_CLIENT_ID?"":`<button class="btn ghost g-falso" data-google-rascunho><span class="g-logo" aria-hidden="true">G</span> Continuar com Google</button>`}</div>`:"";
+function montarGoogle(){
+  const box=document.getElementById("gBtn"); if(!box||!GOOGLE_CLIENT_ID) return;
+  const pinta=()=>{google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:r=>comGoogle(r.credential),ux_mode:"popup"});
+    google.accounts.id.renderButton(box,{theme:"filled_black",size:"large",shape:"rectangular",text:"continue_with",width:Math.min(box.clientWidth||320,400),locale:"pt-BR"})};
+  if(window.google?.accounts?.id) return pinta();
+  const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=pinta;document.head.appendChild(sc);
+}
+async function comGoogle(credencial){
+  const j=await chamar(document.createElement("button"),"google",{credencial}); if(!j) return;
+  if(j.novo){googleNovo={...j.google,credencial};abrirConta("criar");toast("Falta pouco: complete seu cadastro");return}
+  gravarSessao(j); ls.set("jonnes-ja-teve-conta","1"); pintarConta(); ev("login",{method:"google"}); seguir(`Oi, ${j.conta.nome.split(" ")[0]}!`);
+}
+function seguir(msg){const id=depoisDoLogin;depoisDoLogin=null;if(id)abrirVip(id);else fecharVip();toast(msg)}
+function sair(){ls.del(CHAVE_SESSAO);pintarConta();fecharVip();toast("Você saiu da conta")}
+
+function abrirVip(id,etapa,extra){
+  const f=FESTAS.find(x=>x.id===id); const c=logado();
+  if(!c){depoisDoLogin=id;return abrirConta(null,`<b>${esc(f.nome)}</b><br>Cadastro único: crie sua conta uma vez e, a partir daí, entre em qualquer Lista VIP do Jonnes com um toque, sem preencher nada de novo.`)}
+  const head=`<div class="line"><span>${esc(listaNome(f))}</span><button class="linkish" data-close>Fechar</button></div><h3>${esc(f.nome)}</h3>
+    <div class="rules"><span><b>${esc(quandoLongo(f))}</b> · ${esc(f.local)}</span><span>VIP até ${esc(f.vipAte)}, sujeito à lotação da casa.</span>${f.vipExtra?`<span>${esc(f.vipExtra)}</span>`:""}<span>Para validar, siga @${esc(instaLista(f))} no Instagram.</span></div>`;
+  let html="";
+  if(etapa!=="ok"){
+    html=head+`<div class="line"><span>Na conta de <b style="color:var(--fg)">${esc(c.nome.split(" ")[0])}</b> (${esc(c.ig)})</span><button class="linkish" data-sair>Não sou eu</button></div>
+      <label for="vNomes">Nomes e sobrenomes, um embaixo do outro<textarea id="vNomes">${esc(c.nome)}\n</textarea></label>
+      <p class="err" id="vErr" hidden></p>
+      <button class="btn gold" data-enviar="${f.id}">Colocar na lista</button>`;
+  } else {
+    html=`<div class="done"><div class="big" aria-hidden="true">✓</div><h3>${extra} ${extra>1?"nomes":"nome"} na lista</h3>
+      <p style="margin:0;color:var(--muted)">${esc(f.nome)} · ${esc(quandoLongo(f))}<br>Na portaria, diga que está na <b style="color:var(--fg)">${esc(listaNome(f))}</b>. VIP até ${esc(f.vipAte)}.</p>
+      <a class="btn gold" data-comprar="${f.id}" data-onde="lista-vip" href="${esc(f.link)}" target="_blank" rel="noopener">${f.cupom||f.desconto?"Garantir ingresso com desconto":"Garantir ingresso"}</a>
+      <button class="btn ghost" data-vip="${f.id}">Mandar mais nomes</button><button class="linkish" data-close>Fechar</button></div>`;
+  }
+  abrirSheet(html,"Lista VIP");
+}
+function erro(m){const e=document.getElementById("vErr");e.textContent=m;e.hidden=false}
+function enviarNomes(id){
+  const nomes=[...new Set(document.getElementById("vNomes").value.split(/[\n,;]+/).map(x=>x.trim().replace(/\s+/g," ")).filter(Boolean))];
+  if(!nomes.length) return erro("Escreva pelo menos um nome.");
+  const curto=nomes.find(n=>n.split(" ").length<2); if(curto) return erro(`Falta o sobrenome de "${curto}".`);
+  const f=FESTAS.find(x=>x.id===id);
+  chamar(document.querySelector("[data-enviar]"),"lista",{festa:f.nome,data:f.inicio,nomes}).then(j=>{if(j){guardarLista(f,nomes);render();ev("lista_vip_enviada",{festa:f.nome,nomes:nomes.length});abrirVip(id,"ok",nomes.length)}});
+}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".sheet input:not([type=checkbox])")){e.preventDefault();const b=document.querySelector(".sheet .btn.gold");b&&b.click()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){fecharVip();if(document.querySelector(".page"))location.hash="agenda"}});
+
+// montagem inicial
+document.querySelectorAll("[data-canal]").forEach(a=>a.href=CANAL);
+document.getElementById("igLink").href="https://instagram.com/"+INSTA;
+document.getElementById("igNome").textContent="@"+INSTA;
+document.getElementById("igLink2").href="https://instagram.com/"+INSTA_PESSOAL;
+document.getElementById("igNome2").textContent="@"+INSTA_PESSOAL;
+document.querySelectorAll(".igRp").forEach(e=>e.textContent=INSTA);document.querySelectorAll(".igPes").forEach(e=>e.textContent=INSTA_PESSOAL);
+document.getElementById("logo").src=LOGO;
+document.getElementById("contatoBtn").href=CONTATO_COMERCIAL;document.getElementById("numMailing").textContent=MAILING;
+{const cel=m=>{const l=MARCAS[slug(m)];return l&&l.w?`<span class="mc"><img src="${l.w}" alt="${esc(m)}" loading="lazy"></span>`:`<span>${esc(m)}</span>`};
+  const filas=PARCEIROS.length>8?[PARCEIROS.filter((_,i)=>i%2===0),PARCEIROS.filter((_,i)=>i%2===1)]:[PARCEIROS];
+  document.getElementById("marcas").innerHTML=filas.map((f,k)=>{let L=f;while(L.length<10)L=L.concat(f);const h=L.map(cel).join("");
+    return `<div class="fita${k?" volta":""}" style="--dur:${L.length*4}s"><div class="trilho">${h}${h.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"')}</div></div>`}).join("");}document.getElementById("logo2").src=LOGO;
+// botão flutuante "Agenda": aparece depois da agenda, para voltar a ela
+{const flu=document.getElementById("flutua");let vis={};const io=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id||"hero"]=e.isIntersecting);flu.classList.toggle("fora",!!(vis.hero||vis.agenda))});
+ io.observe(document.querySelector(".hero"));io.observe(document.getElementById("agenda"));}
+// só no rascunho: ver a agenda como estava numa semana com mais festas
+{const b=document.getElementById("simular");if(b)b.addEventListener("click",()=>{const sim=b.dataset.on!=="1";b.dataset.on=sim?"1":"";
+  AGORA=sim?new Date(2026,10,25,12):new Date();HOJE=new Date(AGORA.getFullYear(),AGORA.getMonth(),AGORA.getDate(),12);filtro="todas";render();
+  b.textContent=sim?"voltar para a agenda de hoje":"ver como ficava na semana de 26/11";location.hash="agenda"});}
+// a cada minuto confere os prazos: se algo expirou (virada, lista fechou, festa acabou), atualiza a página sozinha
+{const assin=()=>ativas().filter(f=>!f.esgotado).map(f=>f.id+motivo(f)+listaAberta(f)).join("|");let ult=assin();
+ setInterval(()=>{const b=document.getElementById("simular");if(b&&b.dataset.on)return;AGORA=new Date();HOJE=new Date(AGORA.getFullYear(),AGORA.getMonth(),AGORA.getDate(),12);const a=assin();if(a!==ult){ult=a;render()}},60000);}
+const fotoTag=(alt)=>FOTO_CAPA?`<img src="${FOTO_CAPA}" alt="${alt}">`:`<div class="vazio"><span>JS</span></div>`;
+document.getElementById("assina1").href="https://instagram.com/"+INSTA_PESSOAL;document.getElementById("assina2").href="https://instagram.com/"+INSTA;
+document.getElementById("heroFoto").innerHTML=fotoTag("João Siqueira, o Jonnes");
+const head=document.getElementById("head");
+addEventListener("scroll",()=>head.classList.toggle("scrolled",scrollY>8),{passive:true});
+document.addEventListener("input",e=>{if(e.target.id==="vNasc"){let v=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=v.length>4?`${v.slice(0,2)}/${v.slice(2,4)}/${v.slice(4)}`:v.length>2?`${v.slice(0,2)}/${v.slice(2)}`:v}});
+try{const q=new URLSearchParams(location.search),o=[q.get("utm_source"),q.get("utm_medium")].filter(Boolean).join(" / ");if(o&&!ls.get("jonnes-origem"))ls.set("jonnes-origem",o)}catch(_){}
+pintarConta(); render(); rota(); carregar();
+</script>
+</body>
+</html>

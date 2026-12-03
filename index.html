@@ -319,7 +319,7 @@ if(GA_ID){
     document.body.appendChild(b)});
 }
 // Artes já no formato padrão 4:5 (1080x1350), feitas com artes/padronizar_arte.py
-const IMG={"anitta": "flyers/anitta.jpg", "botadona-no-fua": "flyers/botadona-no-fua.jpg", "cardume": "flyers/cardume.jpg", "cha": "flyers/cha.jpg", "farrafunk-2000": "flyers/farrafunk-2000.jpg", "fua": "flyers/fua.jpg", "fua-de-quinta-com-danny-bond": "flyers/fua-de-quinta-com-danny-bond.jpg", "fuafoto": "flyers/fuafoto.jpg", "furd": "flyers/furd.jpg", "furduncinho-29-11": "flyers/furduncinho-29-11.jpg", "hst": "flyers/hst.jpg", "javali": "flyers/javali.jpg", "letsup": "flyers/letsup.jpg", "rupaul": "flyers/rupaul.jpg", "rush": "flyers/rush.jpg", "sambalaia": "flyers/sambalaia.jpg", "verano": "flyers/verano.jpg"};
+const IMG={"anitta": "flyers/anitta.jpg", "balaia-solidaria": "flyers/balaia-solidaria.jpg", "botadona-no-fua": "flyers/botadona-no-fua.jpg", "cardume": "flyers/cardume.jpg", "cdp-summer-is-calling": "flyers/cdp-summer-is-calling.jpg", "cha": "flyers/cha.jpg", "farrafunk-2000": "flyers/farrafunk-2000.jpg", "fua": "flyers/fua.jpg", "fua-de-quinta-com-danny-bond": "flyers/fua-de-quinta-com-danny-bond.jpg", "fuafoto": "flyers/fuafoto.jpg", "furd": "flyers/furd.jpg", "furduncinho-06-12": "flyers/furduncinho-06-12.jpg", "furduncinho-29-11": "flyers/furduncinho-29-11.jpg", "furduncinho-no-fua": "flyers/furduncinho-no-fua.jpg", "hst": "flyers/hst.jpg", "javali": "flyers/javali.jpg", "letsup": "flyers/letsup.jpg", "rupaul": "flyers/rupaul.jpg", "rush": "flyers/rush.jpg", "sambalaia": "flyers/sambalaia.jpg", "sertanejo-no-fua": "flyers/sertanejo-no-fua.jpg", "verano": "flyers/verano.jpg"};
 // Cada linha = uma linha da planilha "Site - Festas" (no site publicado, lida direto da planilha)
 let LINHAS=LINHAS_COPIA;
 // Qual arte vai em qual festa (pelo nome da festa). No site publicado vale a coluna "Flyer (link)".
@@ -345,13 +345,13 @@ const listaAberta=f=>f.vip&&!(f.vipFecha&&new Date()>f.vipFecha);
 function festasDaPlanilha(linhas){
   const cab=linhas[0].map(h=>slug(String(h)));
   const col=n=>cab.findIndex(h=>h.startsWith(n));
-  const K={nome:col("festa"),inicio:col("data-inicio"),fim:col("data-fim"),hora:col("hora-inicio"),horaFim:col("hora-fim"),local:col("local"),end:col("endereco"),selos:col("estilos"),desc:col("descricao"),plataforma:col("plataforma"),link:col("link-do-ingresso"),cupom:col("cupom"),desconto:col("desconto"),preco:col("preco"),vip:col("lista-vip"),vipAte:col("vip-ate"),vipExtra:col("regra-extra"),vipLink:col("link-da-lista"),destaque:col("destaque"),esgotado:col("esgotado"),aviso:col("aviso"),foto:col("flyer"),marca:col("marca"),fecha:col("lista-fecha"),lote:col("lote"),vendido:cab.findIndex(h=>/vendido/.test(h))};
+  const K={nome:col("festa"),inicio:col("data-inicio"),fim:col("data-fim"),hora:col("hora-inicio"),horaFim:col("hora-fim"),local:col("local"),end:col("endereco"),selos:col("estilos"),desc:col("descricao"),plataforma:col("plataforma"),link:col("link-do-ingresso"),cupom:col("cupom"),desconto:col("desconto"),preco:col("preco"),vip:col("lista-vip"),vipAte:col("vip-ate"),vipExtra:col("regra-extra"),vipLink:col("link-da-lista"),destaque:col("destaque"),esgotado:col("esgotado"),aviso:col("aviso"),foto:col("flyer"),marca:col("marca"),fecha:col("lista-fecha"),lote:col("lote"),grande:col("grande-evento"),vendido:cab.findIndex(h=>/vendido/.test(h))};
   return linhas.slice(1).filter(l=>String(l[K.nome]||"").trim()).map(l=>{const c=k=>K[k]<0?"":String(l[K[k]]??"").trim();const id=slug(c("nome"));
     const link=c("link")||"#";
     return {id,nome:c("nome"),inicio:dataISO(c("inicio")),fim:dataISO(c("fim")),hora:c("hora"),horaFim:c("horaFim"),
       local:c("local"),end:c("end")||c("local"),estilos:c("selos").split(",").map(x=>x.trim()).filter(Boolean),desc:c("desc"),plataforma:c("plataforma"),
       link,cupom:acharCupom(c("cupom"),c("desconto"),link),desconto:c("desconto"),preco:dinheiro(c("preco")),vip:simV(c("vip"))&&(CONTA_ON||!!c("vipLink")),vipLink:c("vipLink"),vipAte:c("vipAte"),marca:c("marca"),vipFecha:dataHoraBr(c("fecha")),vipExtra:c("vipExtra"),
-      destaque:simV(c("destaque")),esgotado:simV(c("esgotado")),aviso:c("aviso"),lote:c("lote"),vendido:c("vendido").replace("%",""),
+      destaque:simV(c("destaque")),esgotado:simV(c("esgotado")),aviso:c("aviso"),lote:c("lote"),grande:c("grande"),vendido:c("vendido").replace("%",""),
       arte:c("foto")||(FLYER[id]&&IMG[FLYER[id]])||IMG[id]||(RASCUNHO?"":`flyers/${id}.jpg`)}});
 }
 let FESTAS=festasDaPlanilha(LINHAS);
@@ -408,7 +408,9 @@ function card(f){
 }
 
 let filtro="todas";
-function ativas(){return FESTAS.filter(f=>f.inicio&&termina(f)>AGORA).sort((a,b)=>a.inicio.localeCompare(b.inicio)||(hnum(a.hora)||0)-(hnum(b.hora)||0)||(!!a.esgotado)-(!!b.esgotado))}
+// "Grande evento" (coluna da planilha): só entra na agenda a partir de 14 dias antes
+const soGrande=f=>!!f.grande&&(d(f.inicio)-AGORA)/864e5>14;
+function ativas(){return FESTAS.filter(f=>f.inicio&&termina(f)>AGORA&&!soGrande(f)).sort((a,b)=>a.inicio.localeCompare(b.inicio)||(hnum(a.hora)||0)-(hnum(b.hora)||0)||(!!a.esgotado)-(!!b.esgotado))}
 function render(){
   const lista=ativas();
   const datas=[...new Set(lista.map(f=>f.inicio))];
