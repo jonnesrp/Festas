@@ -772,11 +772,14 @@ function motivo(f){
 }
 function render(){
   const todas=ativas();
-  const BEN={todas:()=>true,carnaval:f=>/carnaval/i.test(f.temporada||""),vip:listaAberta,desconto:f=>temDesconto(f)||cortesiaAberta(f),festival:ehFestival};
+  const ehRev=f=>/r[eé]veillon|\bnye\b/i.test([f.nome,f.temporada||"",(f.estilos||[]).join(" ")].join(" "));
+  const BEN={todas:()=>true,reveillon:ehRev,carnaval:f=>/carnaval/i.test(f.temporada||""),vip:listaAberta,desconto:f=>temDesconto(f)||cortesiaAberta(f),festival:ehFestival};
   const tCarn=(todas.map(f=>f.temporada||"").find(t=>/carnaval/i.test(t)&&!/^pr[eé]/i.test(t))||"Carnaval");
+  const fRev=todas.find(ehRev),aRev=fRev&&fRev.inicio?+String(fRev.inicio).slice(2,4):0;
+  const tRev=aRev?`Réveillon ${aRev}/${aRev+1}`:"Réveillon";
   const nB=k=>todas.filter(f=>!f.esgotado).filter(BEN[k]).length;
   if(benef!=="todas"&&!nB(benef)) benef="todas";
-  document.getElementById("filtros").innerHTML=[["todas","Todas"],["carnaval",tCarn],["vip","Lista VIP"],["desconto","Descontos"],["festival","Festivais"]].filter(([k])=>k==="todas"||nB(k))
+  document.getElementById("filtros").innerHTML=[["todas","Todas"],["reveillon",tRev],["carnaval",tCarn],["vip","Lista VIP"],["desconto","Descontos"],["festival","Festivais"]].filter(([k])=>k==="todas"||nB(k))
     .map(([k,t])=>`<button class="filtro" aria-pressed="${benef===k}" data-benef="${k}">${t}</button>`).join("");
   const lista=todas.filter(f=>benef==="todas"||(!f.esgotado&&BEN[benef](f)));
   const datas=[...new Set(lista.map(f=>f.inicio))];
