@@ -893,7 +893,7 @@ function csv(t){const L=[];let l=[],c="",q=false;for(let i=0;i<t.length;i++){con
   else if(x==='"')q=true;else if(x===","){l.push(c);c=""}else if(x==="\n"){l.push(c);L.push(l);l=[];c=""}else if(x!=="\r")c+=x}
   if(c||l.length){l.push(c);L.push(l)} return L}
 const valida=L=>Array.isArray(L)&&L.length>1&&L[0].some(h=>slug(String(h))==="festa")&&L[0].some(h=>slug(String(h)).startsWith("data-inicio"));
-function usar(L){LINHAS=L;FESTAS=festasDaPlanilha(L);if(!document.getElementById("sheetRoot").innerHTML){render();rota()}}
+function usar(L){LINHAS=L;FESTAS=agrupar(festasDaPlanilha(L));if(!document.getElementById("sheetRoot").innerHTML){render();rota()}}
 async function carregar(){
   let guardada=null;try{guardada=JSON.parse(localStorage.getItem("jonnes-festas")||"null")}catch(_){}
   if(valida(guardada))usar(guardada);
