@@ -619,7 +619,7 @@ if(GA_ID){
     document.body.appendChild(b)});
 }
 // Artes já no formato padrão 4:5 (1080x1350), feitas com artes/padronizar_arte.py
-const IMG={"anitta": "flyers/anitta.jpg", "balaia-solidaria": "flyers/balaia-solidaria.jpg", "botadona-no-fua": "flyers/botadona-no-fua.jpg", "cardume": "flyers/cardume.jpg", "cdp-summer-is-calling": "flyers/cdp-summer-is-calling.jpg", "cha": "flyers/cha.jpg", "farrafunk-2000": "flyers/farrafunk-2000.jpg", "fua": "flyers/fua.jpg", "fua-de-quinta-com-danny-bond": "flyers/fua-de-quinta-com-danny-bond.jpg", "fuafoto": "flyers/fuafoto.jpg", "furd": "flyers/furd.jpg", "furduncinho-06-12": "flyers/furduncinho-06-12.jpg", "furduncinho-29-11": "flyers/furduncinho-29-11.jpg", "furduncinho-no-fua": "flyers/furduncinho-no-fua.jpg", "hst": "flyers/hst.jpg", "javali": "flyers/javali.jpg", "letsup": "flyers/letsup.jpg", "rupaul": "flyers/rupaul.jpg", "rush": "flyers/rush.jpg", "sambalaia": "flyers/sambalaia.jpg", "sertanejo-no-fua": "flyers/sertanejo-no-fua.jpg", "verano": "flyers/verano.jpg"};
+const IMG={"anitta": "flyers/anitta.jpg", "balaia-solidaria": "flyers/balaia-solidaria.jpg", "botadona-no-fua": "flyers/botadona-no-fua.jpg", "camarote-essepe": "flyers/camarote-essepe.jpg", "camarote-samba": "flyers/camarote-samba.jpg", "cardume": "flyers/cardume.jpg", "cdp-summer-is-calling": "flyers/cdp-summer-is-calling.jpg", "cha": "flyers/cha.jpg", "farrafunk-2000": "flyers/farrafunk-2000.jpg", "fua": "flyers/fua.jpg", "fua-de-quinta-com-danny-bond": "flyers/fua-de-quinta-com-danny-bond.jpg", "fuafoto": "flyers/fuafoto.jpg", "furd": "flyers/furd.jpg", "furduncinho-06-12": "flyers/furduncinho-06-12.jpg", "furduncinho-29-11": "flyers/furduncinho-29-11.jpg", "furduncinho-no-fua": "flyers/furduncinho-no-fua.jpg", "hst": "flyers/hst.jpg", "javali": "flyers/javali.jpg", "letsup": "flyers/letsup.jpg", "rupaul": "flyers/rupaul.jpg", "rush": "flyers/rush.jpg", "sambalaia": "flyers/sambalaia.jpg", "sertanejo-no-fua": "flyers/sertanejo-no-fua.jpg", "verano": "flyers/verano.jpg"};
 // Logos das marcas parceiras: w = logo branco (marcas/logo_branco.py), c = print original colorido (aparece ao passar o mouse)
 const MARCAS={"balaia": {"w": "marcas/balaia-branco.png", "c": "marcas/balaia.jpg"}, "cardume": {"w": "marcas/cardume-branco.png", "c": "marcas/cardume.jpg"}, "cha-da-alice": {"w": "marcas/cha-da-alice-branco.png", "c": "marcas/cha-da-alice.jpg"}, "farrafunk": {"w": "marcas/farrafunk-branco.png", "c": "marcas/farrafunk.jpg"}, "fua": {"w": "marcas/fua-branco.png", "c": "marcas/fua.jpg"}, "funclube": {"w": "marcas/funclube-branco.png", "c": "marcas/funclube.jpg"}, "furduncinho": {"w": "marcas/furduncinho-branco.png", "c": "marcas/furduncinho.jpg"}, "he-she-they": {"w": "marcas/he-she-they-branco.png", "c": "marcas/he-she-they.jpg"}, "javali": {"w": "marcas/javali-branco.png", "c": "marcas/javali.jpg"}, "let-s-up": {"w": "marcas/let-s-up-branco.png", "c": "marcas/let-s-up.jpg"}, "rush": {"w": "marcas/rush-branco.png", "c": "marcas/rush.jpg"}, "ultralounge": {"w": "marcas/ultralounge-branco.png", "c": "marcas/ultralounge.jpg"}};
 // Cada linha = uma linha da planilha "Site - Festas" (no site publicado, lida direto da planilha)
@@ -728,7 +728,7 @@ const bVip=(f,cls)=>`<button class="btn ${cls}" data-vip="${f.id}">Entrar na lis
 const bCort=(f,cls)=>`<a class="btn ${cls}" data-cortesia="${f.id}" href="${esc(f.cortesia)}" target="_blank" rel="noopener">Retirar cortesia ${seta}</a>`;
 // ação principal + segunda opção. Lista VIP e desconto juntos viram um "ingresso" de duas partes (.duplo)
 function acoes(f,onde){
-  if(f.grupo) return `<a class="btn gold" href="#${f.id}">Escolher data</a>`;
+  if(f.grupo) return `<a class="btn gold" href="#${f.id}">Escolha seu dia</a>`;
   if(f.esgotado) return `<a class="btn ghost" href="#${f.id}">Ver detalhes</a>`;
   const vip=listaAberta(f)&&!minhaLista(f.id);
   if(cortesiaAberta(f)) return `<div class="duplo">${bCort(f,"gold")}${bComprar(f,onde,"line")}</div>`;
@@ -808,7 +808,7 @@ function pagina(id){
     sticky=acoes(f,"pagina");
   }
   const partes=x=>{const p=x.nome.split(" · ");return p.length>2?{tipo:p[1],atr:p.slice(2).join(" · ")}:{tipo:"",atr:p.length>1?p[1]:x.nome}};
-  const dias=f.grupo?`<div class="dias-g"><span class="k">[Escolha a data]</span><ul class="ge-dias">${f.dias.filter(x=>termina(x)>AGORA).map(x=>{const y=d(x.inicio),p=partes(x);
+  const dias=f.grupo?`<div class="dias-g"><span class="k">[Escolha seu dia]</span><ul class="ge-dias">${f.dias.filter(x=>termina(x)>AGORA).map(x=>{const y=d(x.inicio),p=partes(x);
     return `<li><span class="ge-q"><b>${DIA[y.getDay()]} ${curta(x.inicio)}${x.hora?" · "+esc(x.hora):""}${p.tipo?" · "+esc(p.tipo):""}</b><span>${esc(p.atr)}</span></span>${x.esgotado?`<span class="selo esg">Esgotado</span>`:`<a class="btn gold" data-comprar="${x.id}" data-onde="grupo" href="${esc(x.link)}" target="_blank" rel="noopener">Ingresso ${seta}</a>`}</li>`}).join("")}</ul></div>`:"";
   root.innerHTML=`<div class="page" role="dialog" aria-modal="true" aria-label="${esc(f.nome)}"><div class="pad"><div class="inner">
     <div class="bar-top"><a class="circle" href="#agenda" aria-label="Voltar para a agenda">← Agenda</a><button class="circle" data-share="${f.id}" aria-label="Compartilhar esta festa">Compartilhar ↗</button></div>
