@@ -210,7 +210,7 @@ h2{font-weight:800;font-size:clamp(30px,7.5vw,48px);letter-spacing:-.07em;line-h
 .passo h3{font-weight:800;font-size:20px;letter-spacing:-.06em;margin:0;text-transform:uppercase}
 .passo p{margin:0;color:var(--muted);font-size:13px}
 
-/* Grandes eventos (Carnaval, Farraial...): um card por marca com os dias dentro. Colunas "Grande evento" e "Marca da festa" da planilha */
+/* lista de datas na página de um evento com vários dias (camarotes) */
 .ge-grid{display:grid;gap:28px}
 @media (min-width:900px){.ge-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}}
 .ge{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface)}
@@ -229,6 +229,12 @@ h2{font-weight:800;font-size:clamp(30px,7.5vw,48px);letter-spacing:-.07em;line-h
 .ge-q:hover span{text-decoration:underline}
 .ge-dias .btn{min-height:40px;font-size:11px;padding:0 12px;flex:none;gap:6px}
 .ge-dias li.on .ge-q b{color:var(--fg)}
+/* temporada (ex.: Pré-Carnaval, Carnaval 2027): faixa preta com fita de confete por baixo */
+.faixa.alto.temp{background:#000;color:#fff;padding-bottom:9px;background-image:linear-gradient(90deg,#ffd400 0 20%,#00c46a 20% 40%,#ff3d8b 40% 60%,#2f7bff 60% 80%,#c8ff2e 80%);background-size:100% 3px;background-repeat:no-repeat;background-position:bottom}
+.dias-g{border:1px solid var(--acc);padding:14px 16px 4px}
+.dias-g .k{font-size:11px;color:var(--acc);text-transform:uppercase}
+.dias-g .ge-dias{border-top:0;margin-top:6px}
+.dias-g .ge-dias li:last-child{border-bottom:0}
 /* faixa do canal: bloco inteiro na cor de destaque */
 .banda{background:var(--acc);color:var(--acc-ink);margin-top:72px;padding-top:44px;padding-bottom:44px}
 .banda .wrap{display:grid;gap:18px;align-items:end}
@@ -474,11 +480,6 @@ footer .draft button{color:var(--acc);text-decoration:underline;font-size:12px}
       <div class="grid" id="grid"></div>
     </section>
 
-    <section id="grandes" aria-labelledby="hGrandes" hidden>
-      <div class="sec-h"><div><p class="eyebrow">Grandes eventos</p><h2 id="hGrandes">Garanta com antecedência</h2></div><span class="count" id="countGE"></span></div>
-      <div class="ge-grid" id="geGrid"></div>
-    </section>
-
     <section id="como" aria-labelledby="hComo">
       <div class="sec-h"><div><p class="eyebrow">Como funciona</p><h2 id="hComo">Seu próximo rolê começa aqui.</h2></div></div>
       <div class="passos">
@@ -646,16 +647,30 @@ const listaAberta=f=>f.vip&&!(f.vipFecha&&AGORA>f.vipFecha);
 function festasDaPlanilha(linhas){
   const cab=linhas[0].map(h=>slug(String(h)));
   const col=n=>cab.findIndex(h=>h.startsWith(n));
-  const K={nome:col("festa"),inicio:col("data-inicio"),fim:col("data-fim"),hora:col("hora-inicio"),horaFim:col("hora-fim"),local:col("local"),end:col("endereco"),selos:col("estilos"),desc:col("descricao"),plataforma:col("plataforma"),link:col("link-do-ingresso"),cupom:col("cupom"),desconto:col("desconto"),preco:col("preco"),vip:col("lista-vip"),vipAte:col("vip-ate"),vipExtra:col("regra-extra"),vipLink:col("link-da-lista"),destaque:col("destaque"),esgotado:col("esgotado"),aviso:col("aviso"),foto:col("flyer"),marca:col("marca"),fecha:col("lista-fecha"),lote:col("lote"),virada:col("virada"),cortLink:col("cortesia-link"),grande:col("grande-evento"),depoisVip:col("depois-do-vip"),cortAte:col("cortesia-ate"),vendido:cab.findIndex(h=>/vendido/.test(h))};
+  const K={nome:col("festa"),inicio:col("data-inicio"),fim:col("data-fim"),hora:col("hora-inicio"),horaFim:col("hora-fim"),local:col("local"),end:col("endereco"),selos:col("estilos"),desc:col("descricao"),plataforma:col("plataforma"),link:col("link-do-ingresso"),cupom:col("cupom"),desconto:col("desconto"),preco:col("preco"),vip:col("lista-vip"),vipAte:col("vip-ate"),vipExtra:col("regra-extra"),vipLink:col("link-da-lista"),destaque:col("destaque"),esgotado:col("esgotado"),aviso:col("aviso"),foto:col("flyer"),marca:col("marca"),fecha:col("lista-fecha"),lote:col("lote"),virada:col("virada"),cortLink:col("cortesia-link"),temporada:(cab.findIndex(h=>h.startsWith("temporada"))>=0?col("temporada"):col("grande-evento")),depoisVip:col("depois-do-vip"),cortAte:col("cortesia-ate"),vendido:cab.findIndex(h=>/vendido/.test(h))};
   return linhas.slice(1).filter(l=>String(l[K.nome]||"").trim()).map(l=>{const c=k=>K[k]<0?"":String(l[K[k]]??"").trim();const id=slug(c("nome"));
     const link=c("link")||"#";
     return {id,nome:c("nome"),inicio:dataISO(c("inicio")),fim:dataISO(c("fim")),hora:c("hora"),horaFim:c("horaFim"),
       local:c("local"),end:c("end")||c("local"),estilos:c("selos").split(",").map(x=>x.trim()).filter(Boolean),desc:c("desc"),plataforma:c("plataforma"),
       link,cupom:acharCupom(c("cupom"),c("desconto"),link),desconto:c("desconto"),preco:dinheiro(c("preco")),vip:simV(c("vip"))&&(CONTA_ON||!!c("vipLink")),vipLink:c("vipLink"),vipAte:c("vipAte"),marca:c("marca"),vipFecha:dataHoraBr(c("fecha")),vipFechaHora:/\d{4}\D+\d{1,2}\s*(h|:)/i.test(c("fecha")),depoisVip:c("depoisVip"),vipExtra:c("vipExtra"),
-      destaque:simV(c("destaque")),esgotado:simV(c("esgotado")),aviso:c("aviso"),lote:c("lote"),virada:dataHoraBr(c("virada")),cortesia:c("cortLink"),cortAte:dataHoraBr(c("cortAte")),vendido:c("vendido").replace("%",""),grande:c("grande"),
+      destaque:simV(c("destaque")),esgotado:simV(c("esgotado")),aviso:c("aviso"),lote:c("lote"),virada:dataHoraBr(c("virada")),cortesia:c("cortLink"),cortAte:dataHoraBr(c("cortAte")),vendido:c("vendido").replace("%",""),temporada:c("temporada"),
       arte:c("foto")||(FLYER[id]&&IMG[FLYER[id]])||IMG[id]||(RASCUNHO?"":`flyers/${id}.jpg`)}});
 }
-let FESTAS=festasDaPlanilha(LINHAS);
+// Mesma "Marca da festa" + mesma "Temporada" em várias datas (ex.: os 4 dias de um camarote de Carnaval) = UM card na agenda.
+// Clicando, a página mostra cada dia com o seu botão de ingresso. A arte do card: flyers/<marca>.jpg ou a do primeiro dia.
+function agrupar(fs){
+  const chave=f=>f.temporada&&f.marca?slug(f.marca)+"|"+slug(f.temporada):"";
+  const cont={};fs.forEach(f=>{const k=chave(f);if(k)cont[k]=(cont[k]||0)+1});
+  const grupos={};
+  fs.forEach(f=>{const k=chave(f);if(!k||cont[k]<2)return;f.emGrupo=true;
+    let g=grupos[k];if(!g){const id=slug(f.marca);g=grupos[k]={...f,id,nome:f.marca,marca:"",grupo:true,emGrupo:false,dias:[],link:"#"+id,cupom:null,desconto:"",vip:false,aviso:"",lote:"",vendido:"",virada:null,cortesia:"",destaque:false,
+      arte:(FLYER[id]&&IMG[FLYER[id]])||IMG[id]||(RASCUNHO?f.arte:`flyers/${id}.jpg`),arteDia:f.arte}}
+    g.dias.push(f)});
+  Object.values(grupos).forEach(g=>{g.dias.sort((a,b)=>a.inicio.localeCompare(b.inicio));g.inicio=g.dias[0].inicio;g.fimGrupo=g.dias[g.dias.length-1].inicio;g.hora=g.dias.every(x=>x.hora===g.dias[0].hora)?g.dias[0].hora:"";
+    g.esgotado=g.dias.every(x=>x.esgotado)});
+  return fs.concat(Object.values(grupos));
+}
+let FESTAS=agrupar(festasDaPlanilha(LINHAS));
 let AGORA=new Date();
 let HOJE=new Date(AGORA.getFullYear(),AGORA.getMonth(),AGORA.getDate(),12);
 const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
@@ -667,8 +682,8 @@ const p2=n=>String(n).padStart(2,"0");
 const iso=x=>`${x.getFullYear()}-${p2(x.getMonth()+1)}-${p2(x.getDate())}`;
 const curta=s=>`${d(s).getDate()} ${MES[d(s).getMonth()]}`;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-function quandoSelo(f){ if(!f.inicio) return "Data a confirmar"; if(f.fim) return `${curta(f.inicio)} → ${curta(f.fim)}`; const x=d(f.inicio); const dia=iso(x)===iso(HOJE)?"Hoje":cap(DIA[x.getDay()]); return `${dia}, ${curta(f.inicio)}${f.hora?" · "+f.hora:""}`; }
-function quandoLongo(f){ if(!f.inicio) return "Data a confirmar"; if(f.fim) return `De ${curta(f.inicio)} a ${curta(f.fim)}`; const x=d(f.inicio); return `${DIAF[x.getDay()]}, ${x.getDate()} de ${MESF[x.getMonth()]}${f.hora?" · "+f.hora:""}`; }
+function quandoSelo(f){ if(!f.inicio) return "Data a confirmar"; if(f.grupo) return `${curta(f.inicio)} → ${curta(f.fimGrupo)}`; if(f.fim) return `${curta(f.inicio)} → ${curta(f.fim)}`; const x=d(f.inicio); const dia=iso(x)===iso(HOJE)?"Hoje":cap(DIA[x.getDay()]); return `${dia}, ${curta(f.inicio)}${f.hora?" · "+f.hora:""}`; }
+function quandoLongo(f){ if(!f.inicio) return "Data a confirmar"; if(f.grupo) return `${f.dias.length} datas, de ${curta(f.inicio)} a ${curta(f.fimGrupo)}`; if(f.fim) return `De ${curta(f.inicio)} a ${curta(f.fim)}`; const x=d(f.inicio); return `${DIAF[x.getDay()]}, ${x.getDate()} de ${MESF[x.getMonth()]}${f.hora?" · "+f.hora:""}`; }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const marcaTag=f=>f.marca&&slug(f.marca)!==slug(f.nome)?`<span class="marca">[${esc(f.marca)}]</span>`:"";
 const arte=f=>f.arte?`<div class="arte-box"><img class="fundo" src="${esc(f.arte)}" alt="" aria-hidden="true" loading="lazy"><img class="arte" src="${esc(f.arte)}" alt="Arte da festa ${esc(f.nome)}" loading="lazy" width="1080" height="1350" onerror="this.onerror=null;this.parentNode.outerHTML='<div class=&quot;arte ph&quot; aria-hidden=&quot;true&quot;></div>'"></div>`:`<div class="arte ph" aria-hidden="true">${esc(f.nome)}</div>`;
@@ -703,7 +718,7 @@ function cupomBox(f){
 // ---------- benefícios e botões (sem preço nos botões) ----------
 const temDesconto=f=>!!(f.cupom||/%|desconto/i.test(f.desconto||""));
 const cortesiaAberta=f=>!!f.cortesia&&!f.esgotado&&!(f.cortAte&&AGORA>f.cortAte);
-const ehFestival=f=>!!f.fim||/festival|r[eé]veillon/i.test([f.nome,(f.estilos||[]).join(" ")].join(" "));
+const ehFestival=f=>!f.grupo&&!!f.fim||!f.grupo&&/festival|r[eé]veillon/i.test([f.nome,(f.estilos||[]).join(" ")].join(" "));
 const seta=`<span class="seta" aria-hidden="true">↗</span>`;
 // com o % conhecido (coluna Desconto, ex.: "20%"), o botão diz o valor; sem saber quanto, "Garantir desconto"
 const pctDesconto=f=>((/(\d+(?:[.,]\d+)?)\s*%/.exec(f.desconto||""))||[])[1]||"";
@@ -713,6 +728,7 @@ const bVip=(f,cls)=>`<button class="btn ${cls}" data-vip="${f.id}">Entrar na lis
 const bCort=(f,cls)=>`<a class="btn ${cls}" data-cortesia="${f.id}" href="${esc(f.cortesia)}" target="_blank" rel="noopener">Retirar cortesia ${seta}</a>`;
 // ação principal + segunda opção. Lista VIP e desconto juntos viram um "ingresso" de duas partes (.duplo)
 function acoes(f,onde){
+  if(f.grupo) return `<a class="btn gold" href="#${f.id}">Escolher data</a>`;
   if(f.esgotado) return `<a class="btn ghost" href="#${f.id}">Ver detalhes</a>`;
   const vip=listaAberta(f)&&!minhaLista(f.id);
   if(cortesiaAberta(f)) return `<div class="duplo">${bCort(f,"gold")}${bComprar(f,onde,"line")}</div>`;
@@ -724,7 +740,7 @@ function botoesCard(f){const a=acoes(f,"card");return a.startsWith('<div class="
 // "Virada de lote em" (coluna da planilha): aparece até a hora da virada e some sozinho depois
 const viradaTxt=f=>{if(!f.virada||f.esgotado||f.virada<=AGORA)return "";const v=f.virada,hoje=iso(v)===iso(AGORA),hm=`${v.getHours()}h${v.getMinutes()?p2(v.getMinutes()):""}`;
   return `Virada de lote ${hoje?"hoje":`${p2(v.getDate())}/${p2(v.getMonth()+1)}`}, ${hm}`};
-const faixas=f=>(f.esgotado?`<span class="faixa alto esg">Esgotado</span>`:(f.aviso?`<span class="faixa alto">${esc(f.aviso)}</span>`:(viradaTxt(f)?`<span class="faixa alto vir">${esc(viradaTxt(f))}</span>`:"")))+`<span class="faixa data">${esc(quandoSelo(f))}</span>`;
+const faixas=f=>(f.esgotado?`<span class="faixa alto esg">Esgotado</span>`:(f.aviso?`<span class="faixa alto">${esc(f.aviso)}</span>`:(viradaTxt(f)?`<span class="faixa alto vir">${esc(viradaTxt(f))}</span>`:(f.temporada?`<span class="faixa alto temp">${esc(f.temporada)}</span>`:""))))+`<span class="faixa data">${esc(quandoSelo(f))}</span>`;
 // modo grade: arte, data, nome, benefícios e UM botão (lista VIP se aberta; senão ingresso, copiando o cupom se precisar digitar)
 function selosG(f){const s=[];if(f.esgotado)return `<div class="selos"><span class="selo esg">Esgotado</span></div>`;
   if(cortesiaAberta(f))s.push(`<span class="selo vip">Cortesia</span>`);
@@ -743,9 +759,8 @@ function card(f){
 }
 
 let filtro="todas",benef="todas";
-const GE_DIAS=14; // grande evento aparece também na agenda a partir de X dias antes
-const soGrande=f=>!!f.grande&&(d(f.inicio)-AGORA)/864e5>GE_DIAS;
-function ativas(){return FESTAS.filter(f=>f.inicio&&termina(f)>AGORA&&!soGrande(f)).sort((a,b)=>a.inicio.localeCompare(b.inicio)||(hnum(a.hora)||0)-(hnum(b.hora)||0)||(!!a.esgotado)-(!!b.esgotado))}
+const fimReal=f=>f.grupo?termina(f.dias[f.dias.length-1]):termina(f);
+function ativas(){return FESTAS.filter(f=>f.inicio&&!f.emGrupo&&fimReal(f)>AGORA).sort((a,b)=>a.inicio.localeCompare(b.inicio)||(hnum(a.hora)||0)-(hnum(b.hora)||0)||(!!a.esgotado)-(!!b.esgotado))}
 // "Últimas oportunidades": lista VIP aberta, aviso (últimos ingressos, cortesia...) ou lote/% vendido
 function motivo(f){
   if(viradaTxt(f)) return viradaTxt(f)+(f.lote?` · lote ${f.lote} acabando`:"");
@@ -757,10 +772,11 @@ function motivo(f){
 }
 function render(){
   const todas=ativas();
-  const BEN={todas:()=>true,vip:listaAberta,desconto:f=>temDesconto(f)||cortesiaAberta(f),festival:ehFestival};
+  const BEN={todas:()=>true,carnaval:f=>/carnaval/i.test(f.temporada||""),vip:listaAberta,desconto:f=>temDesconto(f)||cortesiaAberta(f),festival:ehFestival};
+  const tCarn=(todas.map(f=>f.temporada||"").find(t=>/carnaval/i.test(t)&&!/^pr[eé]/i.test(t))||"Carnaval");
   const nB=k=>todas.filter(f=>!f.esgotado).filter(BEN[k]).length;
   if(benef!=="todas"&&!nB(benef)) benef="todas";
-  document.getElementById("filtros").innerHTML=[["todas","Todas"],["vip","Lista VIP"],["desconto","Descontos"],["festival","Festivais"]].filter(([k])=>k==="todas"||nB(k))
+  document.getElementById("filtros").innerHTML=[["todas","Todas"],["carnaval",tCarn],["vip","Lista VIP"],["desconto","Descontos"],["festival","Festivais"]].filter(([k])=>k==="todas"||nB(k))
     .map(([k,t])=>`<button class="filtro" aria-pressed="${benef===k}" data-benef="${k}">${t}</button>`).join("");
   const lista=todas.filter(f=>benef==="todas"||(!f.esgotado&&BEN[benef](f)));
   const datas=[...new Set(lista.map(f=>f.inicio))];
@@ -777,42 +793,30 @@ function render(){
   document.getElementById("count").textContent=`[${p2(vis.length)} ${vis.length===1?"festa":"festas"}]`;document.getElementById("flutuaN").textContent=`[${p2(lista.length)}]`;
   const g=document.getElementById("grid");g.classList.toggle("compacta",vista==="grade");
   document.querySelectorAll("[data-vista]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.vista===vista));
-  renderGrandes();
   g.innerHTML=vis.length?vis.map(vista==="grade"?cardG:card).join(""):`<p class="empty">Nenhuma festa na agenda por enquanto. Entre no canal para saber das próximas.</p>`;
 }
-
-// ---------- Grandes eventos: agrupa pela marca; cada dia é uma linha com o seu botão ----------
-// "Camarote Essepê · Grupo Especial · Thiaguinho e Péricles" -> tipo "Grupo Especial", atrações "Thiaguinho e Péricles"
-const partesDia=f=>{const p=f.nome.split(" · ");return p.length>2?{tipo:p[1],atr:p.slice(2).join(" · ")}:{tipo:"",atr:p.length>1?p[1]:f.nome}};
-function renderGrandes(){
-  const fs=FESTAS.filter(f=>f.grande&&f.inicio&&termina(f)>AGORA).sort((a,b)=>a.inicio.localeCompare(b.inicio));
-  const grupos=[];fs.forEach(f=>{const k=slug(f.marca||f.nome);let g=grupos.find(g=>g.k===k);if(!g)grupos.push(g={k,marca:f.marca||f.nome,rot:f.grande,dias:[]});g.dias.push(f)});
-  const sec=document.getElementById("grandes");sec.hidden=!grupos.length;if(!grupos.length)return;
-  document.getElementById("countGE").textContent=`[${p2(grupos.length)}]`;
-  document.getElementById("geGrid").innerHTML=grupos.map(g=>{const a=g.dias[0],z=g.dias[g.dias.length-1],n=g.dias.length;
-    return `<article class="ge" data-ge="${g.k}"><a class="ge-art" href="#${a.id}" aria-label="${esc(g.marca)}, ver detalhes"><img src="${esc(a.arte)}" alt="Arte de ${esc(g.marca)}" loading="lazy"><span class="faixa data">${esc(n>1?`${curta(a.inicio)} → ${curta(z.inicio)}`:curta(a.inicio))}</span></a>
-      <div class="ge-body"><span class="marca">[${esc(g.rot)}]</span><h3>${esc(g.marca)}</h3><span class="where">${n>1?`${n} datas`:esc(quandoSelo(a))} · ${esc(a.local)}</span>
-      <ul class="ge-dias">${g.dias.map((f,i)=>{const x=d(f.inicio);return `<li${i?"":` class="on"`} data-arte="${esc(f.arte)}"><a class="ge-q" href="#${f.id}"><b>${DIA[x.getDay()]} ${curta(f.inicio)}${f.hora?" · "+esc(f.hora):""}${partesDia(f).tipo?" · "+esc(partesDia(f).tipo):""}</b><span>${esc(partesDia(f).atr)}</span>${f.aviso?`<small>${esc(f.aviso)}</small>`:""}</a>${f.esgotado?`<span class="selo esg">Esgotado</span>`:`<a class="btn gold" data-comprar="${f.id}" data-onde="grandes" href="${esc(f.link)}" target="_blank" rel="noopener">Ingresso ${seta}</a>`}</li>`}).join("")}</ul></div></article>`}).join("");
-}
-// passar o mouse (ou o dedo) num dia troca a arte do card pela daquele dia
-document.addEventListener("mouseover",e=>{const li=e.target.closest&&e.target.closest(".ge-dias li");if(!li||li.classList.contains("on"))return;const card=li.closest(".ge");card.querySelectorAll(".ge-dias li").forEach(x=>x.classList.toggle("on",x===li));const im=card.querySelector(".ge-art img");if(li.dataset.arte&&im.getAttribute("src")!==li.dataset.arte)im.src=li.dataset.arte;card.querySelector(".ge-art").setAttribute("href",li.querySelector(".ge-q").getAttribute("href"))});
 
 function pagina(id){
   const f=FESTAS.find(x=>x.id===id); const root=document.getElementById("pageRoot");
   if(!f){root.innerHTML="";document.body.style.overflow="";return}
   ev("ver_festa",{festa:f.nome});
-  const horario=f.fim?`Começa ${curta(f.inicio)}, termina ${curta(f.fim)}`:(f.hora?`Início às ${f.hora}${f.horaFim?", término às "+f.horaFim:""}`:"Horário a confirmar");
+  const horario=f.grupo?(f.hora?`Abertura às ${f.hora} em todas as datas`:"Horário em cada data"):f.fim?`Começa ${curta(f.inicio)}, termina ${curta(f.fim)}`:(f.hora?`Início às ${f.hora}${f.horaFim?", término às "+f.horaFim:""}`:"Horário a confirmar");
   let sticky="";
   if(f.esgotado) sticky=`<button class="btn ghost" disabled>Esgotado · lista de espera na ${esc(f.plataforma)}</button>`;
+  else if(f.grupo) sticky="";
   else{
     sticky=acoes(f,"pagina");
   }
+  const partes=x=>{const p=x.nome.split(" · ");return p.length>2?{tipo:p[1],atr:p.slice(2).join(" · ")}:{tipo:"",atr:p.length>1?p[1]:x.nome}};
+  const dias=f.grupo?`<div class="dias-g"><span class="k">[Escolha a data]</span><ul class="ge-dias">${f.dias.filter(x=>termina(x)>AGORA).map(x=>{const y=d(x.inicio),p=partes(x);
+    return `<li><span class="ge-q"><b>${DIA[y.getDay()]} ${curta(x.inicio)}${x.hora?" · "+esc(x.hora):""}${p.tipo?" · "+esc(p.tipo):""}</b><span>${esc(p.atr)}</span></span>${x.esgotado?`<span class="selo esg">Esgotado</span>`:`<a class="btn gold" data-comprar="${x.id}" data-onde="grupo" href="${esc(x.link)}" target="_blank" rel="noopener">Ingresso ${seta}</a>`}</li>`}).join("")}</ul></div>`:"";
   root.innerHTML=`<div class="page" role="dialog" aria-modal="true" aria-label="${esc(f.nome)}"><div class="pad"><div class="inner">
     <div class="bar-top"><a class="circle" href="#agenda" aria-label="Voltar para a agenda">← Agenda</a><button class="circle" data-share="${f.id}" aria-label="Compartilhar esta festa">Compartilhar ↗</button></div>
     <div class="col-arte">${arte(f)}${faixas(f)}</div>
     <div class="col-txt">
     <div style="display:flex;flex-direction:column;gap:12px">${marcaTag(f)}<h3>${esc(f.nome)}</h3>${selosCard(f,false,true)}</div>
     ${cupomBox(f)}
+    ${dias}
     <p class="desc">${esc(f.desc)}</p>
     ${listaAberta(f)?caixaBeneficios(f):""}
     <div class="info"><span class="k">[Quando]</span><span class="t">${esc(quandoLongo(f))}</span><span class="s">${esc(horario)}</span></div>
@@ -820,7 +824,7 @@ function pagina(id){
     ${f.estilos.length?`<div class="info"><span class="k">[Som]</span><span class="t">${f.estilos.map(esc).join(" · ")}</span></div>`:""}
     </div>
   </div></div></div>
-  <div class="sticky"><div class="in">${sticky}</div></div>`;
+  ${sticky?`<div class="sticky"><div class="in">${sticky}</div></div>`:""}`;
   document.body.style.overflow="hidden"; root.querySelector(".page").scrollTop=0;
 }
 // caixa "Seus benefícios" da página da festa: só o que está na planilha, com o encerramento das inscrições separado
